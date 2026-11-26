@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ágora Pedagógica · Repositorio abierto de skills de IA para docentes</title><link rel="canonical" href="https://agorapedagogica.com/skills/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Ágora Pedagógica"><meta property="og:title" content="Ágora Pedagógica · 200 skills de IA para docentes"><meta property="og:description" content="Repositorio abierto de 200 skills de IA para docentes del Ecuador, de Inicial a Educación Superior. Licencia CC BY 4.0."><meta property="og:url" content="https://agorapedagogica.com/skills/"><meta property="og:image" content="https://agorapedagogica.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Logo de Ágora Pedagógica"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://agorapedagogica.com/og-image.png">
+<meta name="description" content="Repositorio abierto (REA) de 200 skills portables de IA para docentes del Ecuador, de Educación Inicial a Educación Superior e inclusión. Creado por el Dr. John Fernando Granados Romero, PhD. Licencia CC BY 4.0.">
+<meta name="author" content="John Fernando Granados Romero">
+<meta name="theme-color" content="#FBF9F5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ===== Tokens (mismos del sitio del Dr. Granados) ===== */
+:root {
+  --bg: #F2F4F9; --surface: #FFFFFF; --ink: #131C30; --muted: #56637D; --line: #D6DCE8;
+  --accent: #0F1A33; --accent-hover: #1A2846; --on-accent: #F4EFE4; --link: #0F1A33;
+  --blue: #E3ECF6;   --blue-ink: #2F5277;
+  --sage: #E1EDE3;   --sage-ink: #3C6648;
+  --blush: #F6E4DE;  --blush-ink: #8A4A3A;
+  --butter: #F7EEDA; --butter-ink: #7A5C1E;
+  --mint: #DDEFEB;   --mint-ink: #2E6359;
+  --code-bg: #1E2733; --code-fg: #E8ECF1;
+  --shadow: 0 1px 2px rgba(30,39,51,.04), 0 8px 24px -12px rgba(30,39,51,.14);
+  --shadow-hover: 0 2px 4px rgba(30,39,51,.05), 0 18px 36px -16px rgba(30,39,51,.22);
+  --radius: 14px; --radius-sm: 8px;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --wrap: 1200px; --gutter: clamp(16px, 4vw, 40px);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0A1122; --surface: #121C33; --ink: #EEF1F7; --muted: #9BA7C1; --line: #27355A;
+  --accent: #E2B254; --accent-hover: #ECC77A; --on-accent: #0F1A33; --link: #E2B254;
+  --blue: #1C2735;   --blue-ink: #E2B254;
+  --sage: #1C2A22;   --sage-ink: #A8CDB2;
+  --blush: #2C211F;  --blush-ink: #E6B3A5;
+  --butter: #2A2519; --butter-ink: #E2C88C;
+  --mint: #1A2A28;   --mint-ink: #9ED1C6;
+  --code-bg: #0D1117; --code-fg: #DDE3EA;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+  --shadow-hover: 0 2px 4px rgba(0,0,0,.3), 0 18px 36px -16px rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 1rem; line-height: 1.65; -webkit-font-smoothing: antialiased; transition: background-color .3s, color .3s; }
+a { color: var(--link); text-decoration: none; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--blue); color: var(--ink); }
+.wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--accent); color: var(--on-accent); padding: 10px 16px; border-radius: var(--radius-sm); font-weight: 600; }
+.skip:focus { top: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+
+/* ===== Barra de accesibilidad ===== */
+.utility { background: var(--surface); border-bottom: 1px solid var(--line); font-size: .8125rem; color: var(--muted); }
+.utility .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.utility a { color: var(--muted); font-weight: 600; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; }
+.utility a:hover { color: var(--ink); }
+.utility-tools { display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; }
+.label-short { display: none; }
+.tool { min-height: 36px; min-width: 36px; padding: 0 10px; border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--ink); font: 600 .8125rem var(--sans); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background .2s; }
+.tool:hover { background: var(--blue); }
+.tool[aria-pressed="true"] { background: var(--blue); border-color: var(--line); }
+.tool-sep { width: 1px; height: 20px; background: var(--line); margin: 0 6px; }
+
+/* ===== Cabecera ===== */
+.site-header { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); }
+.brand-mark { width: 42px; height: 42px; border-radius: 10px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; }
+.brand-name { font-family: var(--serif); font-size: 1.1875rem; font-weight: 600; line-height: 1.1; white-space: nowrap; }
+.brand-sub { font-size: .6875rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.nav { display: flex; align-items: center; gap: 2px; }
+.nav a { white-space: nowrap; color: var(--muted); font-size: .875rem; font-weight: 500; padding: 8px 10px; border-radius: var(--radius-sm); position: relative; transition: color .2s; }
+.nav a::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 2px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.nav a:hover, .nav a.is-active { color: var(--ink); }
+.nav a:hover::after, .nav a.is-active::after { transform: scaleX(1); }
+.nav a.nav-cta, .nav a.nav-cta.is-active { color: var(--on-accent); background: var(--accent); border-radius: 999px; padding: 8px 16px; margin-left: 8px; }
+.nav a.nav-cta::after { display: none; }
+.nav a.nav-cta:hover { background: var(--accent-hover); }
+.menu-btn { display: none; }
+
+/* ===== Botones ===== */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; font: 600 .9375rem var(--sans); border: 1px solid transparent; cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .15s; white-space: nowrap; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn-primary { background: var(--accent); color: var(--on-accent); box-shadow: var(--shadow); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.btn-secondary:hover { border-color: var(--accent); }
+.btn-sm { min-height: 44px; padding: 0 18px; font-size: .875rem; }
+.link-arrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--link); background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .25s; padding: 4px 0; }
+.link-arrow:hover { background-size: 100% 1px; }
+
+/* ===== Secciones ===== */
+section { padding: clamp(64px, 9vw, 104px) 0; border-bottom: 1px solid var(--line); }
+.section-alt { background: var(--surface); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.section-head { max-width: 760px; margin-bottom: clamp(32px, 4vw, 48px); }
+.section-head h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); margin-top: 14px; }
+.section-head p { margin-top: 14px; color: var(--muted); font-size: 1.0625rem; max-width: 640px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .25s ease, box-shadow .25s ease, border-color .25s; }
+.tag { display: inline-flex; align-items: center; gap: 6px; font-size: .6875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.t-blue { background: var(--blue); color: var(--blue-ink); }
+.t-sage { background: var(--sage); color: var(--sage-ink); }
+.t-blush { background: var(--blush); color: var(--blush-ink); }
+.t-butter { background: var(--butter); color: var(--butter-ink); }
+.t-mint { background: var(--mint); color: var(--mint-ink); }
+
+/* ===== Hero ===== */
+.hero { overflow-x: clip; padding: clamp(48px, 7vw, 96px) 0; background:
+  radial-gradient(ellipse 60% 60% at 85% 20%, var(--blue) 0%, transparent 70%),
+  radial-gradient(ellipse 50% 50% at 10% 90%, var(--sage) 0%, transparent 70%), var(--bg); }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 6vw, 72px); align-items: center; }
+.hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.05; margin-top: 18px; letter-spacing: -0.02em; }
+.hero h1 em { color: var(--blue-ink); }
+.hero-lead { margin-top: 22px; font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); color: var(--muted); max-width: 580px; }
+.hero-lead strong { color: var(--ink); font-weight: 600; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 32px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 44px; border-top: 1px solid var(--line); max-width: 600px; }
+.stat { padding: 18px 16px 0 0; }
+.stat + .stat { padding-left: 16px; border-left: 1px solid var(--line); }
+.stat b { display: block; font-family: var(--serif); font-weight: 500; font-size: clamp(1.625rem, 2.4vw, 2.125rem); line-height: 1; }
+.stat span { display: block; margin-top: 8px; font-size: .75rem; color: var(--muted); line-height: 1.35; }
+[data-enter] > * { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+[data-enter] > *:nth-child(2) { animation-delay: .12s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Muestra de skill en el hero */
+.sample { position: relative; }
+.sample::before { content: ""; position: absolute; inset: 22px -18px -18px 22px; border-radius: var(--radius); background: var(--butter); }
+.sample-card { position: relative; overflow: hidden; }
+.sample-head { padding: 22px 24px 18px; border-bottom: 1px solid var(--line); }
+.sample-head .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.sample-head .code { font-family: var(--mono); font-size: .8125rem; color: var(--muted); }
+.sample-head h3 { font-size: 1.5rem; margin-top: 12px; }
+.sample-head p { color: var(--muted); font-size: .9375rem; margin-top: 6px; }
+.sample pre { margin: 0; background: var(--code-bg); color: var(--code-fg); padding: 20px 24px; font: .8125rem/1.7 var(--mono); white-space: pre-wrap; }
+.sample pre .h { color: #A9C4E4; font-weight: 700; }
+.sample pre .k { color: #A8CDB2; }
+.sample-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 24px; font-size: .8125rem; color: var(--muted); }
+.ai-list { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ===== Niveles ===== */
+.levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.level { text-align: left; padding: 24px 22px; cursor: pointer; font: inherit; color: var(--ink); display: flex; flex-direction: column; gap: 10px; min-height: 100%; }
+.level:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.level:active { transform: translateY(0); }
+.level-icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 1.125rem; }
+.level h3 { font-size: 1.25rem; margin-top: 6px; }
+.level p { font-size: .875rem; color: var(--muted); flex: 1; }
+.level .count { font-size: .8125rem; font-weight: 700; color: var(--link); display: inline-flex; align-items: center; gap: 6px; }
+
+/* ===== Catálogo ===== */
+.tools { position: sticky; top: 72px; z-index: 20; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(10px); padding: 16px 0; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.tools-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.search { position: relative; flex: 1 1 320px; }
+.search i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: .875rem; }
+.search input { width: 100%; min-height: 48px; padding: 0 16px 0 42px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: 400 .9375rem var(--sans); }
+.search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--blue); }
+.count { font-size: .875rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 600 .875rem var(--sans); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background .2s, border-color .2s, color .2s, transform .15s; }
+.chip small { font-size: .75rem; font-weight: 700; color: var(--muted); }
+.chip:hover { border-color: var(--accent); }
+.chip:active { transform: scale(.97); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip[aria-pressed="true"] small { color: inherit; opacity: .8; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.skill { padding: 22px; display: flex; flex-direction: column; position: relative; }
+.skill:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.skill .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.skill .code { font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.skill h3 { font-size: 1.25rem; margin-top: 14px; }
+.skill p { margin-top: 8px; color: var(--muted); font-size: .9063rem; flex: 1; }
+.skill .open { margin-top: 18px; align-self: flex-start; background: none; border: 0; padding: 4px 0; cursor: pointer; font: 600 .9063rem var(--sans); color: var(--link); display: inline-flex; align-items: center; gap: 8px; }
+.skill .open::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.skill .open i { font-size: .75em; transition: transform .2s; }
+.skill:hover .open i { transform: translateX(3px); }
+.empty { padding: 48px 24px; text-align: center; color: var(--muted); }
+.empty b { display: block; color: var(--ink); font-family: var(--serif); font-size: 1.375rem; font-weight: 500; margin-bottom: 6px; }
+.empty[hidden] { display: none; }
+.more { display: flex; justify-content: center; margin-top: 28px; }
+.more[hidden] { display: none; }
+
+/* ===== Cómo usar ===== */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+.step { padding: 26px; counter-increment: s; }
+.step::before { content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--blue); color: var(--blue-ink); font: 600 1.125rem var(--serif); margin-bottom: 18px; }
+.step h3 { font-size: 1.25rem; }
+.step p { margin-top: 8px; color: var(--muted); font-size: .9375rem; }
+
+/* ===== Acerca ===== */
+.about { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: start; }
+.about > * { min-width: 0; }
+.cite p, .meta dd { overflow-wrap: anywhere; }
+.about-text p + p { margin-top: 16px; }
+.about-text p { color: var(--muted); }
+.about-text strong { color: var(--ink); }
+.notice { margin-top: 24px; padding: 18px 20px; border-radius: 12px; background: var(--butter); color: var(--butter-ink); font-size: .9375rem; display: grid; grid-template-columns: 24px 1fr; gap: 12px; }
+.notice i { margin-top: 4px; }
+.about-side { display: grid; gap: 16px; }
+.meta { padding: 24px; }
+.meta dl { margin: 0; display: grid; gap: 14px; }
+.meta dt { font-size: .6875rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.meta dd { margin: 4px 0 0; font-family: var(--serif); font-size: 1.125rem; line-height: 1.35; }
+.meta dd a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.meta dd a:hover { text-decoration-color: var(--accent); }
+.cite { padding: 24px; }
+.cite h3 { font-family: var(--sans); font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cite p { margin-top: 10px; font-family: var(--serif); font-size: 1.0625rem; line-height: 1.55; }
+.cite button { margin-top: 14px; }
+
+/* ===== Diálogo ===== */
+dialog { width: min(820px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); box-shadow: 0 30px 80px -20px rgba(0,0,0,.4); }
+dialog::backdrop { background: rgba(18,22,28,.55); backdrop-filter: blur(3px); }
+.dlg { display: flex; flex-direction: column; max-height: calc(100vh - 48px); }
+.dlg-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 22px 24px 18px; border-bottom: 1px solid var(--line); }
+.dlg-h h3 { font-size: 1.625rem; margin-top: 10px; }
+.x { min-width: 44px; min-height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; font-size: 1.1rem; }
+.x:hover { border-color: var(--accent); }
+.dlg-b { padding: 20px 24px; overflow-y: auto; display: grid; gap: 18px; }
+.prod { font-size: 1rem; }
+.prod b { font-weight: 600; }
+.fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.dlg-b > * { min-width: 0; }
+.fields input { width: 100%; min-width: 0; }
+.fields label { min-width: 0; display: grid; gap: 6px; font-size: .75rem; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.fields input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); color: var(--ink); font: 400 .9063rem var(--sans); }
+.fields input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--blue); }
+.hint { font-size: .8125rem; color: var(--muted); margin-top: 8px; }
+.dlg pre { margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 10px; padding: 18px; font: .8125rem/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 340px; overflow-y: auto; }
+.dlg-f { border-top: 1px solid var(--line); padding: 14px 24px; display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
+.dlg-f .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.status { font-size: .875rem; color: var(--sage-ink); font-weight: 600; }
+
+/* ===== Pie ===== */
+footer { padding: 36px 0; font-size: .875rem; color: var(--muted); background: var(--surface); }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+footer b { color: var(--ink); font-family: var(--serif); font-weight: 600; font-size: 1rem; }
+
+/* ===== Responsive ===== */
+@media (max-width: 1100px) {
+  .nav { display: none; }
+  .menu-btn { display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; justify-content: center; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: var(--radius-sm); cursor: pointer; font-size: 1.1rem; }
+  .nav.open { display: flex; flex-direction: column; align-items: stretch; position: absolute; top: 72px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 20px; box-shadow: var(--shadow); }
+  .nav.open a { padding: 14px 4px; font-size: 1rem; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .nav.open a::after { display: none; }
+  .nav.open a.nav-cta { margin: 14px 0 0; border-radius: 999px; border-bottom: 0; text-align: center; padding: 14px; }
+  .levels { grid-template-columns: repeat(3, 1fr); }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+  .hero-grid, .about { grid-template-columns: 1fr; }
+  .sample { max-width: 560px; }
+  .sample::before { inset: 16px -10px -10px 16px; }
+  .levels { grid-template-columns: repeat(2, 1fr); }
+  .fields { grid-template-columns: repeat(2, 1fr); }
+  .tools { position: static; }
+}
+@media (max-width: 600px) {
+  .utility .label-long { display: none; }
+  .utility .label-short { display: inline; }
+  .tool-sep { margin: 0 2px; }
+  .tool .txt { display: none; }
+  .brand-sub { display: none; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+  .stat:nth-child(n+3) { margin-top: 12px; border-top: 1px solid var(--line); }
+  .hero-actions .btn { width: 100%; }
+  .levels, .grid, .steps, .fields { grid-template-columns: 1fr; }
+  .dlg-f .actions, .dlg-f .btn { width: 100%; }
+  dialog { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; margin: 0; }
+  .dlg { max-height: 100dvh; height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+html[data-scale="1"] { font-size: 112.5%; }
+html[data-scale="2"] { font-size: 125%; }
+html[data-scale="-1"] { font-size: 93.75%; }
+.brand-logo{display:block;height:32px;width:auto}.brand-logo.dark{display:none}:root[data-theme="dark"] .brand-logo.light{display:none}:root[data-theme="dark"] .brand-logo.dark{display:block}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .brand-logo.light{display:none}:root:not([data-theme="light"]) .brand-logo.dark{display:block}}.brand .brand-sub{display:block;margin-top:4px}</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="utility">
+  <div class="wrap">
+    <a href="https://johngranadosromero.com/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span class="label-long">Dr. John Granados Romero, PhD · Portal académico</span><span class="label-short">Portal académico</span></a>
+    <div class="utility-tools" role="group" aria-label="Opciones de accesibilidad">
+      <button class="tool" type="button" onclick="setScale(-1)" aria-label="Reducir tamaño del texto">A−</button>
+      <button class="tool" type="button" onclick="setScale(0, true)" aria-label="Restablecer tamaño del texto">A</button>
+      <button class="tool" type="button" onclick="setScale(1)" aria-label="Aumentar tamaño del texto">A+</button>
+      <span class="tool-sep" aria-hidden="true"></span>
+      <button class="tool" type="button" id="btn-theme" onclick="toggleTheme()" aria-pressed="false"><i class="fa-solid fa-moon" aria-hidden="true"></i><span class="txt">Modo oscuro</span></button>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="#inicio" class="brand" aria-label="Ágora Pedagógica, inicio">
+      <span><img class="brand-logo light" src="/assets/agora-logo-claro.svg" alt="Ágora Pedagógica" width="222" height="32"><img class="brand-logo dark" src="/assets/agora-logo-oscuro.svg" alt="" width="222" height="32"><span class="brand-sub">Repositorio abierto · REA</span></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#niveles">Niveles</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#uso">Cómo usarlos</a>
+      <a href="#acerca">Acerca y licencia</a>
+      <a href="/">Ágora y campus</a>
+      <a class="nav-cta" href="#catalogo">Explorar skills</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú" onclick="toggleMenu(this)"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===== Inicio ===== -->
+  <section id="inicio" class="hero">
+    <div class="wrap hero-grid" data-enter>
+      <div>
+        <span class="eyebrow">Recurso educativo abierto · Ecuador</span>
+        <h1>Skills de IA para docentes, <em>en abierto</em></h1>
+        <p class="hero-lead">Un <strong>skill</strong> es una instrucción lista para pegar en tu asistente de IA. Te pide los datos de tu clase, sigue un procedimiento didáctico y entrega un producto concreto: una rúbrica, una secuencia, un plan de apoyo. <strong>200 skills</strong> desde Educación Inicial hasta Educación Superior e inclusión.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalogo"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Explorar el catálogo</a>
+          <a class="btn btn-secondary" href="#uso">Cómo usar un skill</a>
+        </div>
+        <div class="stats num">
+          <div class="stat"><b id="stat-total">200</b><span>Skills distintos</span></div>
+          <div class="stat"><b>5</b><span>Niveles educativos</span></div>
+          <div class="stat"><b>4</b><span>Asistentes de IA compatibles</span></div>
+          <div class="stat"><b>CC BY</b><span>Licencia abierta 4.0</span></div>
+        </div>
+      </div>
+
+      <div class="sample" aria-label="Ejemplo de skill">
+        <div class="card sample-card">
+          <div class="sample-head">
+            <div class="row"><span class="tag t-butter">EGB</span><span class="code">EB-09</span></div>
+            <h3>Evaluación formativa por criterios</h3>
+            <p>Una rúbrica analítica de cuatro niveles y una guía de retroalimentación para una tarea concreta.</p>
+          </div>
+<pre aria-hidden="true"><span class="h"># Evaluación formativa por criterios</span>
+Actúa como asesor pedagógico de EGB…
+
+<span class="h">## Antes de empezar</span>
+<span class="k">-</span> Grado y asignatura.
+<span class="k">-</span> Descripción de la tarea.
+<span class="k">-</span> Indicadores que debo cubrir.
+
+<span class="h">## Cómo hacerlo</span>
+<span class="k">1.</span> Deriva los criterios de los indicadores…</pre>
+          <div class="sample-foot">
+            <span>Funciona en</span>
+            <span class="ai-list"><span class="tag t-blue">Claude</span><span class="tag t-sage">Gemini</span><span class="tag t-blush">ChatGPT</span><span class="tag t-mint">Copilot</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Niveles ===== -->
+  <section id="niveles" class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Colección por nivel</span>
+        <h2>Cinco colecciones, cuarenta skills cada una</h2>
+        <p>Elige un nivel para ver solo sus skills en el catálogo.</p>
+      </div>
+      <div class="levels" id="levels"></div>
+    </div>
+  </section>
+
+  <!-- ===== Catálogo ===== -->
+  <section id="catalogo">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Catálogo</span>
+        <h2>Busca, personaliza y copia</h2>
+      </div>
+      <div class="tools">
+        <div class="tools-row">
+          <label class="search">
+            <span class="sr-only">Buscar skills</span>
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" id="q" placeholder="Buscar por tema, producto o código: rúbrica, DUA, EB-03…" autocomplete="off">
+          </label>
+          <span class="count num" id="count" aria-live="polite"></span>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Filtrar por nivel"></div>
+      </div>
+      <ul class="grid" id="grid"></ul>
+      <div class="more" id="more" hidden><button class="btn btn-secondary" type="button" id="more-btn">Ver más skills</button></div>
+      <div class="empty card" id="empty" hidden><b>Ningún skill coincide</b>Prueba con otra palabra o quita el filtro de nivel.<br><br><button class="btn btn-secondary btn-sm" type="button" id="reset">Ver todos los skills</button></div>
+    </div>
+  </section>
+
+  <!-- ===== Cómo usar ===== -->
+  <section id="uso" class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Guía de uso</span>
+        <h2>Cómo usar un skill en cuatro pasos</h2>
+      </div>
+      <ol class="steps">
+        <li class="step card"><h3>Elige y personaliza</h3><p>Abre el skill y, si quieres, escribe grado, asignatura, tema y tiempo. Se añaden al texto al instante.</p></li>
+        <li class="step card"><h3>Copia y pega</h3><p>Pégalo como primer mensaje o como instrucción de sistema en Claude, Gemini, ChatGPT o Copilot.</p></li>
+        <li class="step card"><h3>Responde sus preguntas</h3><p>El skill te pedirá los datos de tu clase y el currículo vigente antes de producir nada.</p></li>
+        <li class="step card"><h3>Revisa antes de usar</h3><p>Contrasta el resultado con el currículo y tu criterio docente. La IA puede equivocarse.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== Acerca ===== -->
+  <section id="acerca" style="border-bottom:0">
+    <div class="wrap about">
+      <div class="about-text">
+        <span class="eyebrow">Acerca y licencia</span>
+        <h2 style="font-size:clamp(2rem,3.6vw,2.75rem);margin:14px 0 22px">Un repositorio abierto para la comunidad docente</h2>
+        <p><strong>Ágora Pedagógica</strong> es un repositorio de recursos educativos abiertos creado por el <strong>Dr. John Fernando Granados Romero, PhD</strong>, Doctor en Ciencias Pedagógicas y docente de la Universidad de Guayaquil.</p>
+        <p>Puedes usar, copiar, adaptar y compartir cualquier skill, también con fines institucionales, siempre que cites la autoría. Cada skill pide que tú aportes el currículo y la normativa vigentes, y nunca los cita de memoria.</p>
+        <div class="notice"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>No es un sitio oficial del Ministerio de Educación ni de un organismo regulador. No escribas nombres ni datos personales de estudiantes en un asistente de IA.</span></div>
+      </div>
+      <div class="about-side">
+        <div class="meta card">
+          <dl>
+            <div><dt>Autor</dt><dd><a href="https://johngranadosromero.com/">John Fernando Granados Romero, PhD</a></dd></div>
+            <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a></dd></div>
+            <div><dt>Contenido</dt><dd><span class="num">200</span> skills en 5 niveles: Inicial, EGB, Bachillerato, Superior e Inclusión</dd></div>
+          </dl>
+        </div>
+        <div class="cite card">
+          <h3>Cómo citar</h3>
+          <p id="cite-text">Granados Romero, J. F. (2026). <em>Ágora Pedagógica: repositorio abierto de skills de IA para docentes del Ecuador</em> [Recurso educativo abierto]. https://agorapedagogica.com/skills/</p>
+          <button class="btn btn-secondary btn-sm" type="button" id="copy-cite"><i class="fa-regular fa-copy" aria-hidden="true"></i> Copiar cita</button>
+          <span class="status" id="cite-status" aria-live="polite" style="margin-left:10px"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div><b>Ágora Pedagógica</b><br><span>Dr. John Fernando Granados Romero, PhD · CC BY 4.0 · © 2026</span></div>
+    <a class="link-arrow" href="https://johngranadosromero.com/">Volver al portal académico <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="dlg">
+    <div class="dlg-h">
+      <div><span class="tag" id="dLvl"></span><h3 id="dTitle"></h3></div>
+      <button class="x" type="button" id="dClose" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="dlg-b">
+      <p class="prod"><b>Qué produce:</b> <span id="dProd"></span></p>
+      <div>
+        <div class="fields">
+          <label>Grado o curso<input id="fGrado" autocomplete="off" placeholder="Ej.: 5.º de EGB"></label>
+          <label>Asignatura o ámbito<input id="fAsig" autocomplete="off" placeholder="Ej.: Matemática"></label>
+          <label>Tema<input id="fTema" autocomplete="off" placeholder="Ej.: fracciones"></label>
+          <label>Tiempo disponible<input id="fTiempo" autocomplete="off" placeholder="Ej.: 3 periodos de 40 min"></label>
+        </div>
+        <p class="hint">Opcional. Lo que escribas se añade al skill; no se guarda ni se envía a ningún sitio.</p>
+      </div>
+      <pre id="dPrompt" tabindex="0" aria-label="Texto del skill"></pre>
+    </div>
+    <div class="dlg-f">
+      <span class="status" id="dStatus" aria-live="polite"></span>
+      <div class="actions">
+        <button class="btn btn-secondary btn-sm" type="button" id="dDownload"><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar .md</button>
+        <button class="btn btn-primary btn-sm" type="button" id="dCopy"><i class="fa-regular fa-copy" aria-hidden="true"></i> Copiar skill</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="skills-data.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var $ = function (id) { return document.getElementById(id); };
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* Tema y tamaño de texto (compartidos con el portal) */
+  var themeBtn = $('btn-theme');
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    var dark = t === 'dark';
+    themeBtn.setAttribute('aria-pressed', dark);
+    themeBtn.querySelector('i').className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    themeBtn.querySelector('.txt').textContent = dark ? 'Modo claro' : 'Modo oscuro';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#12161C' : '#FBF9F5';
+  }
+  applyTheme(store('jg-theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  window.toggleTheme = function () { var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; applyTheme(t); store('jg-theme', t); };
+  var scale = parseInt(store('jg-scale') || '0', 10) || 0;
+  function applyScale() { if (scale) root.setAttribute('data-scale', scale); else root.removeAttribute('data-scale'); store('jg-scale', String(scale)); }
+  applyScale();
+  window.setScale = function (d, reset) { scale = reset ? 0 : Math.max(-1, Math.min(2, scale + d)); applyScale(); };
+
+  /* Menú móvil */
+  var nav = $('nav');
+  window.toggleMenu = function (btn) {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    btn.querySelector('i').className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+  };
+  nav.addEventListener('click', function (e) { if (e.target.closest('a') && nav.classList.contains('open')) window.toggleMenu(document.querySelector('.menu-btn')); });
+
+  /* Datos */
+  var DATA = window.AGORA, LICENCIA = DATA.LICENCIA, NIVELES = DATA.NIVELES, S = DATA.S;
+  var LOOK = {
+    PR: { tag: 't-blush', icon: 'fa-shapes', desc: 'Juego, psicomotricidad, lenguaje oral y primeras nociones.' },
+    EB: { tag: 't-butter', icon: 'fa-book-open', desc: 'Planificación por destrezas, lectura, matemática y proyectos.' },
+    BG: { tag: 't-sage', icon: 'fa-flask', desc: 'Unidades de BGU, Bachillerato Técnico, laboratorio y debate.' },
+    SU: { tag: 't-blue', icon: 'fa-building-columns', desc: 'Sílabos, investigación, tutoría de tesis y evaluación.' },
+    IN: { tag: 't-mint', icon: 'fa-universal-access', desc: 'DUA, adaptaciones curriculares, DECE y ajustes razonables.' }
+  };
+  var skills = [];
+  NIVELES.forEach(function (n) { S[n.id].forEach(function (s, i) { skills.push(Object.assign({ id: (n.id + '-' + String(i + 1).padStart(2, '0')).toLowerCase(), nivel: n }, s)); }); });
+  var norm = function (t) { return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  $('stat-total').textContent = skills.length;
+
+  /* Tarjetas de nivel */
+  NIVELES.forEach(function (n) {
+    var L = LOOK[n.id];
+    var b = el('button', 'level card'); b.type = 'button'; b.dataset.n = n.id;
+    var ic = el('span', 'level-icon ' + L.tag); ic.innerHTML = '<i class="fa-solid ' + L.icon + '" aria-hidden="true"></i>';
+    var c = el('span', 'count num'); c.innerHTML = S[n.id].length + ' skills <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+    b.append(ic, el('h3', '', n.nombre), el('p', '', L.desc), c);
+    b.addEventListener('click', function () { setNivel(n.id); $('catalogo').scrollIntoView(); });
+    $('levels').append(b);
+  });
+
+  /* Filtros */
+  var nivel = 'all', actual = null, PAGE = 24, shown = PAGE;
+  [{ id: 'all', nombre: 'Todos' }].concat(NIVELES).forEach(function (n) {
+    var c = el('button', 'chip', n.id === 'all' ? 'Todos' : n.corto); c.type = 'button'; c.dataset.n = n.id;
+    c.append(el('small', 'num', String(n.id === 'all' ? skills.length : S[n.id].length)));
+    $('filters').append(c);
+  });
+  $('filters').addEventListener('click', function (e) { var c = e.target.closest('.chip'); if (c) setNivel(c.dataset.n); });
+  function setNivel(id) { nivel = id; shown = PAGE; render(); }
+
+  function filtered() {
+    var q = norm($('q').value.trim());
+    return skills.filter(function (s) { return (nivel === 'all' || s.nivel.id === nivel) && (!q || norm([s.id, s.t, s.p, s.nivel.nombre, s.f].join(' ')).indexOf(q) > -1); });
+  }
+  function render() {
+    var list = filtered(), grid = $('grid');
+    grid.textContent = '';
+    list.slice(0, shown).forEach(function (s) {
+      var li = el('li', 'skill card'), top = el('div', 'top');
+      top.append(el('span', 'tag ' + LOOK[s.nivel.id].tag, s.nivel.corto), el('span', 'code', s.id.toUpperCase()));
+      var b = el('button', 'open'); b.type = 'button'; b.dataset.id = s.id;
+      b.innerHTML = 'Ver y copiar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+      b.setAttribute('aria-label', 'Ver y copiar: ' + s.t);
+      li.append(top, el('h3', '', s.t), el('p', '', s.p), b); grid.append(li);
+    });
+    $('empty').hidden = list.length > 0;
+    $('more').hidden = list.length <= shown;
+    $('count').textContent = list.length + ' de ' + skills.length + ' skills';
+    document.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.n === nivel ? 'true' : 'false'); });
+  }
+  $('q').addEventListener('input', function () { shown = PAGE; render(); });
+  $('more-btn').addEventListener('click', function () { shown += PAGE; render(); });
+  $('reset').addEventListener('click', function () { $('q').value = ''; setNivel('all'); });
+  $('grid').addEventListener('click', function (e) { var b = e.target.closest('button[data-id]'); if (b) openSkill(b.dataset.id, true); });
+
+  /* Texto del skill */
+  function prompt(s) {
+    var d = [['Grado o curso', $('fGrado').value], ['Asignatura o ámbito', $('fAsig').value], ['Tema', $('fTema').value], ['Tiempo disponible', $('fTiempo').value]].filter(function (x) { return x[1].trim(); });
+    var L = [];
+    L.push('# ' + s.t + ' (' + s.id.toUpperCase() + ')', '');
+    L.push('Actúa como ' + s.nivel.rol + ' en el sistema educativo del Ecuador.', '');
+    L.push('## Contexto', '- Nivel: ' + s.nivel.nombre + '.', '- Marco: ' + s.nivel.marco + '.');
+    d.forEach(function (x) { L.push('- ' + x[0] + ': ' + x[1].trim() + '.'); });
+    L.push('', '## Antes de empezar', 'Hazme estas preguntas, una lista corta, y espera mi respuesta. Omite las que ya estén respondidas en el contexto:');
+    s.a.forEach(function (a) { L.push('- ' + a + '.'); });
+    L.push('', '## Tarea', 'Elabora ' + s.p.charAt(0).toLowerCase() + s.p.slice(1), '', '## Cómo hacerlo');
+    s.s.forEach(function (x, i) { L.push((i + 1) + '. ' + x); });
+    L.push('', '## Formato de entrega', s.f, '', '## Reglas');
+    L.push('- Trabaja con el currículo y la normativa vigentes que yo te entregue. Si no los tengo a mano, pídemelos; no inventes códigos de destrezas, artículos, acuerdos ni fechas.');
+    L.push('- Ofrece opciones para distintos ritmos y formas de aprender (DUA) y usa ejemplos del contexto ecuatoriano que yo te describa.');
+    L.push('- No incluyas nombres ni datos personales de estudiantes.');
+    L.push('- Escribe en español claro. Al final, lista lo que debo verificar antes de usar el resultado.');
+    L.push('', 'Skill de Ágora Pedagógica · Dr. John Fernando Granados Romero, PhD · ' + LICENCIA + '.');
+    return L.join('\n');
+  }
+
+  /* Diálogo */
+  var dlg = $('dlg');
+  function openSkill(id, push) {
+    var s = skills.find(function (x) { return x.id === id; }); if (!s) return;
+    actual = s;
+    var lvl = $('dLvl'); lvl.className = 'tag ' + LOOK[s.nivel.id].tag; lvl.textContent = s.nivel.nombre + ' · ' + s.id.toUpperCase();
+    $('dTitle').textContent = s.t; $('dProd').textContent = s.p; $('dStatus').textContent = '';
+    $('dPrompt').textContent = prompt(s);
+    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
+    if (push) { try { history.replaceState(null, '', '#' + s.id); } catch (e) {} }
+  }
+  function closeSkill() { if (dlg.open) dlg.close(); }
+  $('dClose').addEventListener('click', closeSkill);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) closeSkill(); });
+  dlg.addEventListener('close', function () { if (/^#[a-z]{2}-\d\d$/.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } });
+  ['fGrado', 'fAsig', 'fTema', 'fTiempo'].forEach(function (id) { $(id).addEventListener('input', function () { if (actual) { $('dPrompt').textContent = prompt(actual); $('dStatus').textContent = ''; } }); });
+
+  function copyText(txt, status, selectEl) {
+    var ok = function () { status.textContent = 'Copiado. Pégalo en tu asistente de IA.'; };
+    var manual = function () {
+      if (selectEl) { var r = document.createRange(); r.selectNodeContents(selectEl); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+      status.textContent = 'No se pudo copiar automáticamente. Selecciona el texto y usa Ctrl+C.';
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, manual); else manual();
+  }
+  $('dCopy').addEventListener('click', function () { if (actual) copyText($('dPrompt').textContent, $('dStatus'), $('dPrompt')); });
+  $('dDownload').addEventListener('click', function () {
+    if (!actual) return;
+    var blob = new Blob([$('dPrompt').textContent], { type: 'text/markdown;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'agora-' + actual.id + '.md'; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    $('dStatus').textContent = 'Archivo descargado.';
+  });
+  $('copy-cite').addEventListener('click', function () {
+    var st = $('cite-status');
+    copyText($('cite-text').textContent, { set textContent(v) { st.textContent = v.indexOf('Copiado') === 0 ? 'Cita copiada.' : v; } }, $('cite-text'));
+  });
+
+  /* Sección activa en el menú */
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a:not(.nav-cta)'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id); }); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+  }
+
+  render();
+  var h = location.hash.slice(1); if (skills.some(function (s) { return s.id === h; })) openSkill(h, false);
+})();
+</script>
+</body>
+</html>

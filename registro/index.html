@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lista de espera · Campus Ágora</title><link rel="canonical" href="https://agorapedagogica.com/registro/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Ágora Pedagógica"><meta property="og:title" content="Campus Ágora · Lista de espera"><meta property="og:description" content="Únete a la lista de espera del Campus Ágora y reserva tu cupo en las microcredenciales docentes."><meta property="og:url" content="https://agorapedagogica.com/registro/"><meta property="og:image" content="https://agorapedagogica.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Logo de Ágora Pedagógica"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://agorapedagogica.com/og-image.png">
+<meta name="description" content="Lista de espera del Campus Virtual de Ágora Pedagógica: reserva gratis tu cupo en las microcredenciales docentes. El campus abrirá próximamente en Moodle.">
+<meta name="theme-color" content="#FBF9F5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --bg: #F2F4F9; --surface: #FFFFFF; --ink: #131C30; --muted: #56637D; --line: #D6DCE8;
+  --accent: #0F1A33; --accent-hover: #1A2846; --on-accent: #F4EFE4;
+  --blue: #E3ECF6; --blue-ink: #2F5277; --sage: #E1EDE3; --sage-ink: #3C6648;
+  --blush: #F6E4DE; --blush-ink: #8A4A3A; --butter: #F7EEDA; --butter-ink: #7A5C1E;
+  --mint: #DDEFEB; --mint-ink: #2E6359;
+  --shadow: 0 1px 2px rgba(30,39,51,.04), 0 8px 24px -12px rgba(30,39,51,.14);
+  --radius: 14px; --radius-sm: 8px;
+  --serif: "Source Serif 4", Georgia, serif; --sans: Inter, system-ui, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0A1122; --surface:#121C33; --ink:#EEF1F7; --muted:#9BA7C1; --line:#27355A; --accent:#E2B254; --accent-hover:#ECC77A; --on-accent:#0F1A33; --blue:#1C2735; --blue-ink:#E2B254; --sage:#1C2A22; --sage-ink:#A8CDB2; --blush:#2C211F; --blush-ink:#E6B3A5; --butter:#2A2519; --butter-ink:#E2C88C; --mint:#1A2A28; --mint-ink:#9ED1C6; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0A1122; --surface:#121C33; --ink:#EEF1F7; --muted:#9BA7C1; --line:#27355A; --accent:#E2B254; --accent-hover:#ECC77A; --on-accent:#0F1A33; --blue:#1C2735; --blue-ink:#E2B254; --sage:#1C2A22; --sage-ink:#A8CDB2; --blush:#2C211F; --blush-ink:#E6B3A5; --butter:#2A2519; --butter-ink:#E2C88C; --mint:#1A2A28; --mint-ink:#9ED1C6; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; margin: 0; }
+p { margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+header { border-bottom: 1px solid var(--line); background: var(--surface); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.mark { width: 40px; height: 40px; border-radius: 10px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font: 600 1.25rem var(--serif); }
+.brand b { font-family: var(--serif); font-size: 1.125rem; display: block; line-height: 1.1; }
+.brand small { font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.back { font-size: .875rem; font-weight: 600; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+main { padding: clamp(32px, 6vw, 72px) 0 80px; }
+.grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+.eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.intro h1 { font-size: clamp(2.125rem, 4.4vw, 3.25rem); margin-top: 12px; letter-spacing: -.01em; }
+.intro p { margin-top: 16px; color: var(--muted); font-size: 1.0625rem; }
+.perks { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.perks li { display: flex; gap: 12px; align-items: baseline; }
+.perks i { color: var(--sage-ink); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.panel { padding: clamp(22px, 3vw, 34px); }
+.tabs { display: flex; gap: 4px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; margin-bottom: 24px; }
+.tabs button { flex: 1; min-height: 42px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 600 .9375rem var(--sans); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+form { display: grid; gap: 16px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+label { display: grid; gap: 6px; font-size: .875rem; font-weight: 600; }
+label .opt { font-weight: 400; color: var(--muted); }
+input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); color: var(--ink); font: 400 1rem var(--sans); }
+input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--blue); }
+.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: .875rem; color: var(--muted); }
+.check input { width: 18px; min-height: 18px; margin-top: 3px; flex: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid transparent; font: 600 .9375rem var(--sans); cursor: pointer; text-decoration: none; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-primary:disabled { opacity: .6; cursor: wait; }
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.btn-secondary:hover { border-color: var(--accent); }
+.btn-sm { min-height: 38px; padding: 0 14px; font-size: .8125rem; }
+.link { background: none; border: 0; padding: 0; color: var(--accent); font: 600 .875rem var(--sans); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
+.msg { padding: 12px 16px; border-radius: var(--radius-sm); font-size: .9375rem; }
+.msg[hidden] { display: none; }
+.msg.ok { background: var(--sage); color: var(--sage-ink); }
+.msg.err { background: var(--blush); color: var(--blush-ink); }
+.msg.info { background: var(--blue); color: var(--blue-ink); }
+[hidden] { display: none !important; }
+.hello { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.hello h2 { font-size: 1.75rem; }
+.hello p { color: var(--muted); font-size: .9375rem; margin-top: 4px; }
+.courses { display: grid; gap: 10px; margin-top: 22px; }
+.course { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.course b { font-family: var(--serif); font-weight: 500; font-size: 1.125rem; display: block; line-height: 1.25; }
+.course small { color: var(--muted); font-size: .8125rem; }
+.course.on { border-color: var(--sage-ink); background: var(--sage); }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; font-weight: 700; color: var(--sage-ink); }
+.note { margin-top: 18px; font-size: .875rem; color: var(--muted); }
+.admin { margin-top: 40px; padding: clamp(20px, 3vw, 32px); }
+.admin-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.admin-head h2 { font-size: 1.75rem; margin-top: 8px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 20px 0; }
+.stat { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; }
+.stat b { font-family: var(--serif); font-size: 1.75rem; font-weight: 500; display: block; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat span { font-size: .75rem; color: var(--muted); }
+.tools { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.tools input { max-width: 320px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: .875rem; min-width: 760px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .6875rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); background: var(--bg); position: sticky; top: 0; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } .back span { display: none; } .course { grid-template-columns: 1fr; } }
+.brand-logo{display:block;height:32px;width:auto}.brand-logo.dark{display:none}:root[data-theme="dark"] .brand-logo.light{display:none}:root[data-theme="dark"] .brand-logo.dark{display:block}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .brand-logo.light{display:none}:root:not([data-theme="light"]) .brand-logo.dark{display:block}}.brand .brand-sub{display:block;margin-top:4px}</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/"><span><img class="brand-logo light" src="/assets/agora-logo-claro.svg" alt="Ágora Pedagógica" width="222" height="32"><img class="brand-logo dark" src="/assets/agora-logo-oscuro.svg" alt="" width="222" height="32"><small class="brand-sub">Campus Ágora · Lista de espera</small></span></a>
+    <a class="back" href="/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Volver a Ágora Pedagógica</span></a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap grid">
+    <section class="intro">
+      <span class="eyebrow">Lista de espera · Campus Ágora</span>
+      <h1>Reserva tu cupo en el Campus Ágora</h1>
+      <p>El campus abrirá próximamente en Moodle. Regístrate gratis, elige las microcredenciales que te interesan y te avisaremos por correo con el acceso y la fecha de inicio.</p>
+      <ul class="perks">
+        <li><i class="fa-solid fa-check" aria-hidden="true"></i>6 microcredenciales y 44 lecciones</li>
+        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Cápsulas en video, reflexión guiada y proyecto final</li>
+        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Tus datos solo los ve el equipo del campus</li>
+      </ul>
+    </section>
+
+    <section class="card panel" aria-live="polite">
+      <div id="loading" class="msg info">Cargando…</div>
+
+      <!-- Sin sesión -->
+      <div id="auth" hidden>
+        <div class="tabs" role="tablist" aria-label="Acceso">
+          <button type="button" role="tab" id="tab-reg" aria-selected="true" aria-controls="f-reg">Crear cuenta</button>
+          <button type="button" role="tab" id="tab-log" aria-selected="false" aria-controls="f-log">Iniciar sesión</button>
+        </div>
+
+        <form id="f-reg" novalidate>
+          <div class="row2">
+            <label>Nombres<input name="nombres" required maxlength="80" autocomplete="given-name"></label>
+            <label>Apellidos<input name="apellidos" required maxlength="80" autocomplete="family-name"></label>
+          </div>
+          <label>Correo electrónico<input name="correo" type="email" required autocomplete="email"></label>
+          <label>Contraseña <span class="opt">(mínimo 8 caracteres)</span><input name="clave" type="password" required minlength="8" autocomplete="new-password"></label>
+          <div class="row2">
+            <label>Institución <span class="opt">(opcional)</span><input name="institucion" maxlength="150" autocomplete="organization"></label>
+            <label>Cargo o función <span class="opt">(opcional)</span><input name="cargo" maxlength="100" placeholder="Docente, coordinador…"></label>
+          </div>
+          <div class="row2">
+            <label>Nivel en el que trabajas
+              <select name="nivel_educativo"><option value="">Selecciona…</option><option>Inicial</option><option value="EGB">Educación General Básica</option><option>Bachillerato</option><option value="Superior">Educación Superior</option><option>Otro</option></select>
+            </label>
+            <label>Teléfono <span class="opt">(opcional)</span><input name="telefono" type="tel" maxlength="20" autocomplete="tel"></label>
+          </div>
+          <div class="row2">
+            <label>Ciudad <span class="opt">(opcional)</span><input name="ciudad" maxlength="80" autocomplete="address-level2"></label>
+            <label>País<input name="pais" value="Ecuador" maxlength="60" autocomplete="country-name"></label>
+          </div>
+          <label>Microcredencial de interés <span class="opt">(opcional)</span>
+            <select name="curso" id="curso-reg"><option value="">La elegiré después</option></select>
+          </label>
+          <label class="check"><input type="checkbox" name="privacidad" required> Acepto que Ágora Pedagógica use mis datos solo para gestionar mi participación en el campus.</label>
+          <div id="msg-reg" class="msg" hidden></div>
+          <button class="btn btn-primary" type="submit">Unirme a la lista de espera</button>
+        </form>
+
+        <form id="f-log" hidden novalidate>
+          <label>Correo electrónico<input name="correo" type="email" required autocomplete="email"></label>
+          <label>Contraseña<input name="clave" type="password" required autocomplete="current-password"></label>
+          <div id="msg-log" class="msg" hidden></div>
+          <button class="btn btn-primary" type="submit">Entrar</button>
+          <button class="link" type="button" id="forgot">Olvidé mi contraseña</button>
+        </form>
+      </div>
+
+      <!-- Nueva contraseña (desde el enlace del correo) -->
+      <form id="f-reset" hidden novalidate>
+        <h2 style="font-size:1.5rem">Nueva contraseña</h2>
+        <label>Contraseña nueva <span class="opt">(mínimo 8 caracteres)</span><input name="clave" type="password" required minlength="8" autocomplete="new-password"></label>
+        <div id="msg-reset" class="msg" hidden></div>
+        <button class="btn btn-primary" type="submit">Guardar contraseña</button>
+      </form>
+
+      <!-- Con sesión -->
+      <div id="me" hidden>
+        <div class="hello">
+          <div><span class="eyebrow">Mi lista de espera</span><h2 id="me-name">Hola</h2><p id="me-mail"></p></div>
+          <button class="btn btn-secondary btn-sm" type="button" id="logout"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Cerrar sesión</button>
+        </div>
+        <div id="msg-me" class="msg" hidden style="margin-top:18px"></div>
+        <div class="courses" id="courses"></div>
+        <div id="aula" style="margin-top:22px"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Administración -->
+  <div class="wrap">
+    <section id="admin" class="card admin" hidden>
+      <div class="admin-head">
+        <div><span class="eyebrow">Administración</span><h2>Participantes registrados</h2></div>
+        <div class="tools" style="margin:0">
+          <button class="btn btn-secondary btn-sm" type="button" id="reload"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Actualizar</button>
+          <button class="btn btn-primary btn-sm" type="button" id="csv"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Descargar CSV</button>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="tools"><input type="search" id="q" placeholder="Buscar por nombre, correo o institución" aria-label="Buscar participantes"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fecha</th><th>Participante</th><th>Correo</th><th>Teléfono</th><th>Institución / cargo</th><th>Nivel</th><th>Ciudad</th><th>Microcredenciales</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+  // Base de datos del campus (Supabase). La clave es pública por diseño: la seguridad la dan las políticas RLS.
+  var SUPABASE_URL = 'https://vzduufxryfahmbwtwrju.supabase.co';
+  var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ6ZHV1ZnhyeWZhaG1id3R3cmp1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0NDkyNzcsImV4cCI6MjExMDAyNTI3N30.thbdoPOH49mBwqZr_bOly3ZYKJazKoHEji6sDYDmd5Q';
+  // Aula: se abre directo en el equipo del autor; en la web pública, cuando se publique el campus, escribe su dirección aquí.
+  var CAMPUS_URL = '';
+  var isLocal = location.protocol === 'file:' || /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+  var aulaBase = CAMPUS_URL || (isLocal ? 'http://127.0.0.1:4173/campus' : '');
+
+  var $ = function (id) { return document.getElementById(id); };
+  function show(id, on) { $(id).hidden = !on; }
+  function say(id, text, kind) { var m = $(id); m.textContent = text; m.className = 'msg ' + (kind || 'info'); m.hidden = !text; }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  if (!window.supabase) { say('loading', 'No se pudo cargar el servicio de registro. Revisa tu conexión a internet y recarga la página.', 'err'); return; }
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  var cursos = [], user = null, registros = [];
+
+  var params = new URLSearchParams(location.search);
+  if (params.get('curso')) store('agora-curso', params.get('curso'));
+
+  function traducir(err) {
+    var m = (err && err.message || '').toLowerCase();
+    if (m.indexOf('already registered') > -1 || m.indexOf('already been registered') > -1) return 'Ese correo ya tiene una cuenta. Inicia sesión.';
+    if (m.indexOf('invalid login') > -1) return 'Correo o contraseña incorrectos.';
+    if (m.indexOf('email not confirmed') > -1) return 'Primero confirma tu correo con el enlace que te enviamos.';
+    if (m.indexOf('password') > -1 && m.indexOf('characters') > -1) return 'La contraseña debe tener al menos 8 caracteres.';
+    if (m.indexOf('rate limit') > -1 || m.indexOf('security purposes') > -1) return 'Demasiados intentos seguidos. Espera un minuto e inténtalo de nuevo.';
+    if (m.indexOf('invalid') > -1 && m.indexOf('email') > -1) return 'Revisa el correo electrónico.';
+    return 'No se pudo completar la operación: ' + (err && err.message || 'error desconocido') + '.';
+  }
+
+  // Pestañas
+  function tab(which) {
+    $('tab-reg').setAttribute('aria-selected', which === 'reg');
+    $('tab-log').setAttribute('aria-selected', which === 'log');
+    show('f-reg', which === 'reg'); show('f-log', which === 'log');
+  }
+  $('tab-reg').onclick = function () { tab('reg'); };
+  $('tab-log').onclick = function () { tab('log'); };
+
+  // Cursos
+  function cargarCursos() {
+    return sb.from('campus_cursos').select('*').order('orden').then(function (r) {
+      cursos = r.data || [];
+      var sel = $('curso-reg'), pre = store('agora-curso');
+      cursos.forEach(function (c) { var o = document.createElement('option'); o.value = c.id; o.textContent = c.titulo; if (c.id === pre) o.selected = true; sel.appendChild(o); });
+    });
+  }
+
+  // Registro
+  $('f-reg').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, d = Object.fromEntries(new FormData(f));
+    if (!d.nombres.trim() || !d.apellidos.trim()) return say('msg-reg', 'Escribe tus nombres y apellidos.', 'err');
+    if (!f.correo.checkValidity()) return say('msg-reg', 'Revisa el correo electrónico.', 'err');
+    if ((d.clave || '').length < 8) return say('msg-reg', 'La contraseña debe tener al menos 8 caracteres.', 'err');
+    if (!f.privacidad.checked) return say('msg-reg', 'Debes aceptar el uso de tus datos para crear la cuenta.', 'err');
+    var btn = f.querySelector('button[type=submit]'); btn.disabled = true; say('msg-reg', 'Creando tu cuenta…', 'info');
+    if (d.curso) store('agora-curso', d.curso); else store('agora-curso', null);
+    sb.auth.signUp({
+      email: d.correo.trim(), password: d.clave,
+      options: {
+        emailRedirectTo: location.origin + location.pathname,
+        data: { nombres: d.nombres.trim(), apellidos: d.apellidos.trim(), telefono: d.telefono, institucion: d.institucion, nivel_educativo: d.nivel_educativo, cargo: d.cargo, ciudad: d.ciudad, pais: d.pais, acepta_privacidad: true }
+      }
+    }).then(function (r) {
+      btn.disabled = false;
+      if (r.error) return say('msg-reg', traducir(r.error), 'err');
+      if (r.data.user && r.data.user.identities && r.data.user.identities.length === 0) return say('msg-reg', 'Ese correo ya tiene una cuenta. Inicia sesión.', 'err');
+      if (!r.data.session) { f.reset(); say('msg-reg', '¡Cuenta creada! Te enviamos un correo a ' + d.correo.trim() + '. Abre el enlace para confirmarlo y luego inicia sesión.', 'ok'); }
+    });
+  });
+
+  // Inicio de sesión
+  $('f-log').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, btn = f.querySelector('button[type=submit]');
+    btn.disabled = true; say('msg-log', 'Entrando…', 'info');
+    sb.auth.signInWithPassword({ email: f.correo.value.trim(), password: f.clave.value }).then(function (r) {
+      btn.disabled = false;
+      if (r.error) say('msg-log', traducir(r.error), 'err'); else say('msg-log', '', 'info');
+    });
+  });
+  $('forgot').onclick = function () {
+    var mail = $('f-log').correo.value.trim();
+    if (!mail) return say('msg-log', 'Escribe tu correo arriba y vuelve a pulsar «Olvidé mi contraseña».', 'info');
+    sb.auth.resetPasswordForEmail(mail, { redirectTo: location.origin + location.pathname }).then(function (r) {
+      say('msg-log', r.error ? traducir(r.error) : 'Si el correo está registrado, recibirás un enlace para crear una contraseña nueva.', r.error ? 'err' : 'ok');
+    });
+  };
+  $('f-reset').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var clave = e.target.clave.value;
+    if (clave.length < 8) return say('msg-reset', 'La contraseña debe tener al menos 8 caracteres.', 'err');
+    sb.auth.updateUser({ password: clave }).then(function (r) {
+      if (r.error) return say('msg-reset', traducir(r.error), 'err');
+      show('f-reset', false); render();
+    });
+  });
+  $('logout').onclick = function () { sb.auth.signOut(); };
+
+  // Panel del participante
+  function render() {
+    show('loading', false);
+    if (!user) { show('me', false); show('admin', false); show('auth', true); return; }
+    show('auth', false); show('me', true);
+    sb.from('campus_perfiles').select('*').eq('id', user.id).maybeSingle().then(function (r) {
+      var p = r.data;
+      $('me-name').textContent = 'Hola, ' + (p ? p.nombres : (user.email || ''));
+      $('me-mail').textContent = user.email || '';
+    });
+    var pend = store('agora-curso');
+    var go = pend ? sb.from('campus_inscripciones').upsert({ usuario_id: user.id, curso_id: pend, estado: 'activa' }, { onConflict: 'usuario_id,curso_id' }).then(function (r) {
+      store('agora-curso', null);
+      if (!r.error) say('msg-me', '¡Listo! Reservaste tu cupo en esa microcredencial.', 'ok');
+    }) : Promise.resolve();
+    go.then(pintarCursos);
+    sb.rpc('campus_es_admin').then(function (r) { if (r.data === true) { show('admin', true); cargarAdmin(); } });
+  }
+
+  function pintarCursos() {
+    sb.from('campus_inscripciones').select('curso_id, estado').eq('usuario_id', user.id).then(function (r) {
+      var mias = {}; (r.data || []).forEach(function (i) { mias[i.curso_id] = i.estado; });
+      var box = $('courses'); box.textContent = '';
+      var activas = 0;
+      cursos.forEach(function (c) {
+        var on = mias[c.id] && mias[c.id] !== 'retirada'; if (on) activas++;
+        var row = document.createElement('div'); row.className = 'course' + (on ? ' on' : '');
+        var info = document.createElement('div');
+        var b = document.createElement('b'); b.textContent = c.titulo;
+        var s = document.createElement('small'); s.textContent = c.area + ' · ' + c.lecciones + ' lecciones · ' + c.horas + ' h · ' + c.nivel;
+        info.append(b, s);
+        var act = document.createElement('div');
+        if (on) {
+          var badge = document.createElement('span'); badge.className = 'badge'; badge.innerHTML = '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> ';
+          badge.append(mias[c.id] === 'completada' ? 'Completada' : 'Cupo reservado');
+          act.append(badge);
+          if (mias[c.id] === 'activa') { var out = document.createElement('button'); out.className = 'link'; out.style.marginLeft = '12px'; out.type = 'button'; out.textContent = 'Retirarme'; out.onclick = function () { cambiar(c.id, 'retirada'); }; act.append(out); }
+        } else {
+          var bt = document.createElement('button'); bt.className = 'btn btn-primary btn-sm'; bt.type = 'button'; bt.textContent = 'Reservar cupo';
+          bt.onclick = function () { bt.disabled = true; cambiar(c.id, 'activa'); }; act.append(bt);
+        }
+        row.append(info, act); box.append(row);
+      });
+      var aula = $('aula'); aula.textContent = '';
+      if (activas && aulaBase) {
+        var a = document.createElement('a'); a.className = 'btn btn-primary'; a.href = aulaBase + '#catalog'; a.target = '_blank'; a.rel = 'noopener';
+        a.innerHTML = '<i class="fa-solid fa-door-open" aria-hidden="true"></i> Entrar al aula virtual'; aula.append(a);
+      } else if (activas) {
+        var p = document.createElement('p'); p.className = 'note';
+        p.textContent = 'Tu cupo quedó reservado. Cuando el campus abra en Moodle, te escribiremos al correo de tu cuenta con el acceso y la fecha de inicio.';
+        aula.append(p);
+      } else {
+        var q = document.createElement('p'); q.className = 'note'; q.textContent = 'Elige al menos una microcredencial para reservar tu cupo.'; aula.append(q);
+      }
+    });
+  }
+  function cambiar(curso, estado) {
+    sb.from('campus_inscripciones').upsert({ usuario_id: user.id, curso_id: curso, estado: estado }, { onConflict: 'usuario_id,curso_id' }).then(function (r) {
+      if (r.error) say('msg-me', traducir(r.error), 'err'); else say('msg-me', estado === 'activa' ? 'Inscripción registrada.' : 'Te retiraste de la microcredencial.', 'ok');
+      pintarCursos(); if (!$('admin').hidden) cargarAdmin();
+    });
+  }
+
+  // Administración
+  function cargarAdmin() {
+    Promise.all([
+      sb.from('campus_registros').select('*').order('creado_en', { ascending: false }),
+      sb.from('campus_inscripciones').select('curso_id, estado').neq('estado', 'retirada')
+    ]).then(function (res) {
+      registros = res[0].data || []; pintarAdmin();
+      var cnt = {}; (res[1].data || []).forEach(function (i) { cnt[i.curso_id] = (cnt[i.curso_id] || 0) + 1; });
+      var st = $('stats'); st.textContent = '';
+      function stat(n, label) { var d = document.createElement('div'); d.className = 'stat'; var b = document.createElement('b'); b.textContent = n; var s = document.createElement('span'); s.textContent = label; d.append(b, s); st.append(d); }
+      stat(registros.length, 'Participantes registrados');
+      cursos.forEach(function (c) { stat(cnt[c.id] || 0, c.titulo); });
+    });
+  }
+  function pintarAdmin() {
+    var q = $('q').value.trim().toLowerCase(), tb = $('rows'); tb.textContent = '';
+    registros.filter(function (p) { return !q || [p.nombres, p.apellidos, p.correo, p.institucion, p.ciudad].join(' ').toLowerCase().indexOf(q) > -1; }).forEach(function (p) {
+      var tr = document.createElement('tr');
+      [new Date(p.creado_en).toLocaleDateString('es-EC'), p.nombres + ' ' + p.apellidos, p.correo, p.telefono || '—', [p.institucion, p.cargo].filter(Boolean).join(' · ') || '—', p.nivel_educativo || '—', [p.ciudad, p.pais].filter(Boolean).join(', '), p.microcredenciales || '—']
+        .forEach(function (v, i) { var td = document.createElement('td'); td.textContent = v; if (i === 0) td.className = 'num'; tr.append(td); });
+      tb.append(tr);
+    });
+    if (!tb.children.length) { var tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 8; td.textContent = registros.length ? 'Sin coincidencias.' : 'Todavía no hay participantes registrados.'; tr.append(td); tb.append(tr); }
+  }
+  $('q').addEventListener('input', pintarAdmin);
+  $('reload').onclick = cargarAdmin;
+  $('csv').onclick = function () {
+    var cols = ['creado_en', 'nombres', 'apellidos', 'correo', 'telefono', 'institucion', 'cargo', 'nivel_educativo', 'ciudad', 'pais', 'microcredenciales'];
+    var esc = function (v) { v = v == null ? '' : String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    var csv = '﻿' + cols.join(';') + '\n' + registros.map(function (r) { return cols.map(function (c) { return esc(r[c]); }).join(';'); }).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'registros-campus-agora-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click(); URL.revokeObjectURL(a.href);
+  };
+
+  // Sesión
+  sb.auth.onAuthStateChange(function (ev, session) {
+    if (ev === 'PASSWORD_RECOVERY') { show('loading', false); show('auth', false); show('me', false); show('f-reset', true); return; }
+    var nu = session ? session.user : null;
+    if ((nu && nu.id) === (user && user.id) && ev !== 'INITIAL_SESSION') return;
+    user = nu; if (cursos.length) render();
+  });
+  if (params.get('modo') === 'entrar') tab('log');
+  cargarCursos().then(function () { return sb.auth.getSession(); }).then(function (r) { user = r.data.session ? r.data.session.user : null; render(); })
+    .catch(function () { say('loading', 'No se pudo conectar con el servicio de registro. Recarga la página.', 'err'); });
+})();
+</script>
+</body>
+</html>
