@@ -257,6 +257,25 @@ header{position:sticky;top:0;background:color-mix(in srgb,var(--paper) 94%,trans
 .route .meta{font-size:11px;color:var(--muted);margin-top:auto}
 .route .btn{width:100%;margin-top:6px}
 
+
+/* Reglas de ruta y distribución de horas */
+.rules{background:var(--surface);border:1px dashed var(--gold);border-radius:12px;padding:22px 24px}
+.rules h3{font-size:15px;margin-bottom:10px}
+.rules ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.rules b{color:var(--ink)}
+.hours{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
+.hours h3{font-size:16px;margin-bottom:16px}
+.hbar{display:flex;height:34px;border-radius:6px;overflow:hidden;font-size:11px;font-weight:600}
+.hbar span{display:grid;place-items:center;background:var(--navy);color:var(--gold);border-right:1px solid #ffffff33}
+.hbar span:nth-child(2n){background:var(--teal);color:#fff}
+.hbar .auto{background:var(--soft-2);color:var(--ink)}
+.hours table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}
+.hours th,.hours td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);color:var(--muted)}
+.hours thead th{font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.hours tfoot th,.hours tfoot td{color:var(--ink);font-weight:600;border-bottom:0}
+.hours td:nth-child(2){text-align:right;width:70px}
+.hours td:nth-child(3){width:120px}
+
 /* FAQ */
 .faq details{padding:18px 0;border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;font-weight:600;font-size:14px}
@@ -425,8 +444,9 @@ footer .fine{border-top:1px solid #ffffff20;margin-top:25px;padding-top:18px;dis
           <li><span><b>Verificable en internet</b> mediante código único y validador público.</span></li>
           <li><span><b>Portable:</b> exportable a mochilas de insignias, LinkedIn y CV digital.</span></li>
           <li><span><b>Acumulable:</b> tres microcredenciales de una ruta conforman una insignia integradora.</span></li>
+          <li><span><b>Carga y acompañamiento:</b> 25 horas por microcredencial, con al menos 80% de interacción directa (tutoría, práctica guiada y retroalimentación).</span></li>
         </ul>
-        <p class="source">Referencia: CES, Resolución RPC-SE-14-No.038-2026. El reglamento rige para las instituciones del Sistema de Educación Superior y fija, de forma referencial, entre 25 y 100 horas de actividad. Las microcredenciales de Ágora (4 a 8 horas) están fuera de ese ámbito y de ese rango.</p>
+        <p class="source">Referencia: CES, Resolución RPC-SE-14-No.038-2026. Arts. 13 (25 a 100 horas; al menos 80% de interacción directa), 18 (revisión en máximo 3 años en áreas de rápida obsolescencia y 5 en las demás) y 21 (rutas acumulables). Ágora adopta estos parámetros de diseño; sin embargo, según el Art. 6, solo una IES reconocida y acreditada, directamente o en alianza, puede emitir microcredenciales del Sistema de Educación Superior.</p>
       </div>
     </div>
 
@@ -486,7 +506,7 @@ footer .fine{border-top:1px solid #ffffff20;margin-top:25px;padding-top:18px;dis
           <div data-field="issuer"><dt>Emisor</dt><dd>Ágora Pedagógica · agorapedagogica.com</dd></div>
           <div data-field="outcomes"><dt>Competencia</dt><dd>Diseña instrumentos de evaluación auténtica y utiliza la retroalimentación para orientar la mejora</dd></div>
           <div data-field="criteria"><dt>Criterios</dt><dd>100% lecciones · ≥80% evaluación · ≥12/16 rúbrica</dd></div>
-          <div data-field="meta"><dt>Horas · Emisión</dt><dd>4 h estimadas · 2026-12-15</dd></div>
+          <div data-field="meta"><dt>Horas · Emisión</dt><dd>25 h (20 h acompañadas) · 2026-12-15</dd></div>
           <div data-field="meta"><dt>Código</dt><dd><code>AGORA-2026-7K3Q</code></dd></div>
         </dl>
         <figcaption>Ejemplo ilustrativo. La insignia definitiva se genera en el campus Moodle.</figcaption>
@@ -529,30 +549,39 @@ footer .fine{border-top:1px solid #ffffff20;margin-top:25px;padding-top:18px;dis
       <article class="stack" aria-labelledby="ruta-a">
         <header><h3 id="ruta-a">Ruta A · Diseño pedagógico e innovación en el aula</h3><small>3 microcredenciales → 1 insignia integradora</small></header>
         <ol class="flow">
-          <li class="node"><small>Didáctica</small><b>Diseño de experiencias de aprendizaje</b><span>4 lecciones · 5 h</span><br><span class="alone">Insignia propia</span></li>
+          <li class="node"><small>Didáctica</small><b>Diseño de experiencias de aprendizaje</b><span>4 lecciones · 25 h</span><br><span class="alone">Insignia propia</span></li>
           <li class="joint" aria-hidden="true">+</li>
-          <li class="node"><small>Metodologías activas</small><b>Aprender haciendo: ABP y desafíos</b><span>6 lecciones · 6 h</span><br><span class="alone">Insignia propia</span></li>
+          <li class="node"><small>Metodologías activas</small><b>Aprender haciendo: ABP y desafíos</b><span>6 lecciones · 25 h</span><br><span class="alone">Insignia propia</span></li>
           <li class="joint" aria-hidden="true">+</li>
-          <li class="node"><small>Evaluación</small><b>Evaluación auténtica y retroalimentación</b><span>4 lecciones · 4 h</span><br><span class="alone">Insignia propia</span></li>
+          <li class="node"><small>Evaluación</small><b>Evaluación auténtica y retroalimentación</b><span>4 lecciones · 25 h</span><br><span class="alone">Insignia propia</span></li>
           <li class="joint arrow" aria-hidden="true">→</li>
           <li class="node final"><span class="seal" aria-hidden="true">Á</span><small>Insignia integradora de ruta</small><b>Diseño Pedagógico e Innovación en el Aula</b><span>Se desbloquea al completar las tres</span></li>
         </ol>
-        <p class="total"><span><b>14 lecciones</b> · 15 h estimadas</span><span>Producto integrador: secuencia didáctica con ABP evaluada con rúbrica propia</span></p>
+        <p class="total"><span><b>14 lecciones</b> · 75 h (60 h acompañadas)</span><span>Producto integrador: secuencia didáctica con ABP evaluada con rúbrica propia</span></p>
       </article>
 
       <article class="stack" aria-labelledby="ruta-b">
         <header><h3 id="ruta-b">Ruta B · Docencia inclusiva con criterio digital</h3><small>3 microcredenciales → 1 insignia integradora</small></header>
         <ol class="flow">
-          <li class="node"><small>Pedagogía</small><b>Fundamentos de la pedagogía</b><span>22 lecciones · 8 h</span><br><span class="alone">Insignia propia</span></li>
+          <li class="node"><small>Pedagogía</small><b>Fundamentos de la pedagogía</b><span>22 lecciones · 25 h</span><br><span class="alone">Insignia propia</span></li>
           <li class="joint" aria-hidden="true">+</li>
-          <li class="node"><small>Educación inclusiva</small><b>Aulas accesibles, aprendizaje para todos</b><span>4 lecciones · 4 h</span><br><span class="alone">Insignia propia</span></li>
+          <li class="node"><small>Educación inclusiva</small><b>Aulas accesibles, aprendizaje para todos</b><span>4 lecciones · 25 h</span><br><span class="alone">Insignia propia</span></li>
           <li class="joint" aria-hidden="true">+</li>
-          <li class="node"><small>IA para la educación</small><b>IA educativa con criterio docente</b><span>4 lecciones · 5 h</span><br><span class="alone">Insignia propia</span></li>
+          <li class="node"><small>IA para la educación</small><b>IA educativa con criterio docente</b><span>4 lecciones · 25 h</span><br><span class="alone">Insignia propia</span></li>
           <li class="joint arrow" aria-hidden="true">→</li>
           <li class="node final"><span class="seal" aria-hidden="true">Á</span><small>Insignia integradora de ruta</small><b>Docencia Inclusiva con Criterio Digital</b><span>Se desbloquea al completar las tres</span></li>
         </ol>
-        <p class="total"><span><b>30 lecciones</b> · 17 h estimadas</span><span>Producto integrador: unidad accesible con uso supervisado de IA</span></p>
+        <p class="total"><span><b>30 lecciones</b> · 75 h (60 h acompañadas)</span><span>Producto integrador: unidad accesible con uso supervisado de IA</span></p>
       </article>
+      <aside class="rules" aria-label="Reglas de las rutas">
+        <h3>Reglas de las rutas</h3>
+        <ul>
+          <li><b>Secuencia:</b> se recomienda el orden mostrado, pero cada microcredencial puede cursarse de forma independiente.</li>
+          <li><b>Requisito de avance:</b> la insignia integradora exige las tres insignias de la ruta y un producto integrador evaluado con rúbrica (≥12/16).</li>
+          <li><b>Vigencia de la oferta:</b> revisión cada 3 años en IA educativa y cada 5 años en las demás áreas.</li>
+          <li><b>Límite de acumulación:</b> cada microcredencial cuenta para una sola insignia integradora.</li>
+        </ul>
+      </aside>
     </div>
   </div>
 </section>
@@ -570,6 +599,22 @@ footer .fine{border-top:1px solid #ffffff20;margin-top:25px;padding-top:18px;dis
       <li><span class="num" aria-hidden="true">3</span><h3>Obtén tu Open Badge</h3><p>Con la rúbrica aprobada (≥12/16), el campus emite la insignia con sus metadatos y su código único.</p><span class="tag">Mejorar · Reconocer</span></li>
       <li><span class="num" aria-hidden="true">4</span><h3>Comparte y valida</h3><p>Añádela a LinkedIn y a tu CV digital. Cualquier institución puede comprobarla en el validador público.</p><span class="tag">Portabilidad</span></li>
     </ol>
+    <div class="hours" aria-labelledby="hours-title">
+      <h3 id="hours-title">Cómo se distribuyen las 25 horas de cada microcredencial</h3>
+      <div class="hbar" role="img" aria-label="20 horas de interacción directa (80%) y 5 horas de trabajo autónomo (20%)"><span style="flex:6">6 h</span><span style="flex:4">4 h</span><span style="flex:6">6 h</span><span style="flex:4">4 h</span><span class="auto" style="flex:5">5 h</span></div>
+      <table>
+        <caption class="visually-hidden">Distribución de horas</caption>
+        <thead><tr><th scope="col">Componente</th><th scope="col">Horas</th><th scope="col">Tipo</th></tr></thead>
+        <tbody>
+          <tr><td>Lecciones y cápsulas con foro socrático moderado</td><td>6</td><td>Interacción</td></tr>
+          <tr><td>Tutorías sincrónicas (2 sesiones de 2 h)</td><td>4</td><td>Interacción</td></tr>
+          <tr><td>Práctica guiada en el aula, con acompañamiento</td><td>6</td><td>Interacción</td></tr>
+          <tr><td>Retroalimentación por rúbrica y reenvío de la evidencia</td><td>4</td><td>Interacción</td></tr>
+          <tr><td>Lecturas y evaluación de comprensión</td><td>5</td><td>Autónomo</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td>25</td><td>80% / 20%</td></tr></tfoot>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -623,6 +668,7 @@ footer .fine{border-top:1px solid #ffffff20;margin-top:25px;padding-top:18px;dis
     <div class="faq">
       <details><summary>¿La microcredencial tiene validez oficial en Ecuador?</summary><p>No. Es una constancia interna de aprovechamiento de una iniciativa independiente. No es un título, no se registra en la Senescyt y no cuenta con aval del CES. Su valor está en que describe con precisión lo que certifica y puede verificarse públicamente.</p></details>
       <details><summary>¿Puedo presentarla en mi institución o en concursos?</summary><p>Puedes incluirla como formación continua. La decisión de reconocerla corresponde a cada institución, que puede comprobarla en el validador.</p></details>
+      <details><summary>¿Por qué 25 horas?</summary><p>Es el mínimo referencial que el CES establece para microcredenciales (Art. 13 del reglamento RPC-SE-14-No.038-2026), con al menos 80% de interacción directa. Diseñamos con ese parámetro para que la formación sea sustantiva y pueda articularse, mediante alianza, con una institución de educación superior.</p></details>
       <details><summary>¿Qué pasa si no alcanzo 12/16 en la rúbrica?</summary><p>Recibes retroalimentación por criterio y puedes reenviar una versión mejorada de tu evidencia.</p></details>
       <details><summary>¿Cómo la agrego a LinkedIn?</summary><p>En tu perfil, elige <i>Añadir sección → Licencias y certificaciones</i>. Escribe el nombre de la credencial, «Ágora Pedagógica» como entidad emisora, la fecha, el código como ID de la credencial y la URL del validador.</p></details>
     </div>
@@ -653,12 +699,12 @@ footer .fine{border-top:1px solid #ffffff20;margin-top:25px;padding-top:18px;dis
 
   /* ---------- 1. Catálogo (fuente única de datos) ---------- */
   var CATALOGO = [
-    {slug:'pedagogia', area:'Pedagogía', simbolo:'◎', tono:'#dee3ee', titulo:'Fundamentos de la pedagogía', desc:'Comprende los fines de la educación y contrasta paradigmas con situaciones de tu práctica.', ra:'Argumenta decisiones pedagógicas a partir de paradigmas y fines educativos.', lecciones:22, horas:8, nivel:'Fundamental', ruta:'B'},
-    {slug:'metodologias', area:'Metodologías activas', simbolo:'◇', tono:'#f2e7d7', titulo:'Aprender haciendo: ABP y desafíos', desc:'Organiza proyectos auténticos, preguntas retadoras, trabajo colaborativo y evaluación por hitos.', ra:'Diseña un proyecto ABP con pregunta guía, hitos y productos.', lecciones:6, horas:6, nivel:'Intermedio', ruta:'A'},
-    {slug:'didactica', area:'Didáctica', simbolo:'▤', tono:'#e0e8f0', titulo:'Diseño de experiencias de aprendizaje', desc:'Alinea resultados, actividades y evidencias para construir secuencias claras y accesibles.', ra:'Construye una secuencia didáctica alineada constructivamente.', lecciones:4, horas:5, nivel:'Fundamental', ruta:'A'},
-    {slug:'ia-educativa', area:'IA para la educación', simbolo:'✳', tono:'#e9e2ee', titulo:'IA educativa con criterio docente', desc:'Diseña instrucciones, revisa respuestas y planifica actividades con supervisión humana.', ra:'Planifica una actividad con IA verificando, citando y protegiendo datos.', lecciones:4, horas:5, nivel:'Iniciación', ruta:'B'},
-    {slug:'inclusion', area:'Educación inclusiva', simbolo:'◉', tono:'#efdfdf', titulo:'Aulas accesibles, aprendizaje para todos', desc:'Identifica barreras y ofrece formas equivalentes de comprender, participar y demostrar aprendizajes.', ra:'Rediseña una actividad eliminando barreras con principios DUA.', lecciones:4, horas:4, nivel:'Fundamental', ruta:'B'},
-    {slug:'evaluacion', area:'Evaluación', simbolo:'✓', tono:'#d6dcea', titulo:'Evaluación auténtica y retroalimentación', desc:'Construye rúbricas y utiliza la devolución para orientar una revisión concreta del trabajo.', ra:'Elabora una rúbrica analítica y una retroalimentación orientada a la mejora.', lecciones:4, horas:4, nivel:'Intermedio', ruta:'A'}
+    {slug:'pedagogia', area:'Pedagogía', simbolo:'◎', tono:'#dee3ee', titulo:'Fundamentos de la pedagogía', desc:'Comprende los fines de la educación y contrasta paradigmas con situaciones de tu práctica.', ra:'Argumenta decisiones pedagógicas a partir de paradigmas y fines educativos.', lecciones:22, horas:25, nivel:'Fundamental', ruta:'B', vigencia:5},
+    {slug:'metodologias', area:'Metodologías activas', simbolo:'◇', tono:'#f2e7d7', titulo:'Aprender haciendo: ABP y desafíos', desc:'Organiza proyectos auténticos, preguntas retadoras, trabajo colaborativo y evaluación por hitos.', ra:'Diseña un proyecto ABP con pregunta guía, hitos y productos.', lecciones:6, horas:25, nivel:'Intermedio', ruta:'A', vigencia:5},
+    {slug:'didactica', area:'Didáctica', simbolo:'▤', tono:'#e0e8f0', titulo:'Diseño de experiencias de aprendizaje', desc:'Alinea resultados, actividades y evidencias para construir secuencias claras y accesibles.', ra:'Construye una secuencia didáctica alineada constructivamente.', lecciones:4, horas:25, nivel:'Fundamental', ruta:'A', vigencia:5},
+    {slug:'ia-educativa', area:'IA para la educación', simbolo:'✳', tono:'#e9e2ee', titulo:'IA educativa con criterio docente', desc:'Diseña instrucciones, revisa respuestas y planifica actividades con supervisión humana.', ra:'Planifica una actividad con IA verificando, citando y protegiendo datos.', lecciones:4, horas:25, nivel:'Iniciación', ruta:'B', vigencia:3},
+    {slug:'inclusion', area:'Educación inclusiva', simbolo:'◉', tono:'#efdfdf', titulo:'Aulas accesibles, aprendizaje para todos', desc:'Identifica barreras y ofrece formas equivalentes de comprender, participar y demostrar aprendizajes.', ra:'Rediseña una actividad eliminando barreras con principios DUA.', lecciones:4, horas:25, nivel:'Fundamental', ruta:'B', vigencia:5},
+    {slug:'evaluacion', area:'Evaluación', simbolo:'✓', tono:'#d6dcea', titulo:'Evaluación auténtica y retroalimentación', desc:'Construye rúbricas y utiliza la devolución para orientar una revisión concreta del trabajo.', ra:'Elabora una rúbrica analítica y una retroalimentación orientada a la mejora.', lecciones:4, horas:25, nivel:'Intermedio', ruta:'A', vigencia:5}
   ];
   var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
 
@@ -669,8 +715,8 @@ footer .fine{border-top:1px solid #ffffff20;margin-top:25px;padding-top:18px;dis
         '<div class="top" style="--tone:'+m.tono+'"><small>'+esc(m.area)+'</small><span class="symbol" aria-hidden="true">'+m.simbolo+'</span><h3>'+esc(m.titulo)+'</h3></div>' +
         '<div class="body"><p>'+esc(m.desc)+'</p>' +
         '<p class="ra"><b>Resultado de aprendizaje:</b> '+esc(m.ra)+'</p>' +
-        '<div class="chips"><span>'+m.lecciones+' lecciones</span><span>'+m.horas+' h estimadas</span><span>'+esc(m.nivel)+'</span><span class="r">Ruta '+m.ruta+'</span></div>' +
-        '<div class="meta">Insignia Open Badge · Rúbrica ≥12/16</div>' +
+        '<div class="chips"><span>'+m.lecciones+' lecciones</span><span>'+m.horas+' h · 80% acompañadas</span><span>'+esc(m.nivel)+'</span><span class="r">Ruta '+m.ruta+'</span></div>' +
+        '<div class="meta">Insignia Open Badge · Rúbrica ≥12/16 · Revisión cada '+m.vigencia+' años</div>' +
         /* Ruta relativa al registro existente, con el curso preseleccionado */
         '<a class="btn" href="/registro/?curso='+encodeURIComponent(m.slug)+'" aria-label="Reservar mi cupo en lista de espera: '+esc(m.titulo)+'">Reservar mi cupo en lista de espera</a>' +
         '</div></article>';
@@ -727,12 +773,12 @@ footer .fine{border-top:1px solid #ffffff20;margin-top:25px;padding-top:18px;dis
      (p. ej. fetch('https://campus.agorapedagogica.com/...')) o a un JSON
      publicado. Nunca exponer datos personales más allá de nombre y credencial. */
   var REGISTROS = {
-    'AGORA-2026-7K3Q': {estado:'valida', titular:'Docente de demostración', credencial:'Evaluación auténtica y retroalimentación', tipo:'Microcredencial', horas:4, emision:'2026-12-15',
+    'AGORA-2026-7K3Q': {estado:'valida', titular:'Docente de demostración', credencial:'Evaluación auténtica y retroalimentación', tipo:'Microcredencial', horas:25, emision:'2026-12-15',
       competencias:['Diseña instrumentos de evaluación auténtica alineados con resultados de aprendizaje','Elabora una rúbrica analítica de 4 criterios','Formula retroalimentación orientada a la mejora'],
       criterios:'100% lecciones · 92% evaluación · 14/16 rúbrica', hash:'sha256:7f3a9c1e…b42d'},
-    'AGORA-2026-R4XM': {estado:'valida', titular:'Docente de demostración', credencial:'Diseño Pedagógico e Innovación en el Aula', tipo:'Insignia integradora de ruta (Ruta A)', horas:15, emision:'2027-01-20',
+    'AGORA-2026-R4XM': {estado:'valida', titular:'Docente de demostración', credencial:'Diseño Pedagógico e Innovación en el Aula', tipo:'Insignia integradora de ruta (Ruta A)', horas:75, emision:'2027-01-20',
       competencias:['Diseño de experiencias de aprendizaje','Aprender haciendo: ABP y desafíos','Evaluación auténtica y retroalimentación'],
-      criterios:'3 de 3 microcredenciales de la ruta completadas', hash:'sha256:c91e04ab…3f7a'}
+      criterios:'3 de 3 microcredenciales de la ruta + producto integrador (≥12/16)', hash:'sha256:c91e04ab…3f7a'}
   };
   var vform = $('#vform'), vinput = $('#vcode'), vresult = $('#vresult');
   function ficha(code, r){
