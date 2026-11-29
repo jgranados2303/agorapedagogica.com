@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Seguridad (igual que la portada): fuerza HTTPS y evita que el sitio se incruste en marcos ajenos -->
+<script>(function(){var l=location.protocol==='file:'||/^(127\.0\.0\.1|localhost)$/.test(location.hostname);if(!l){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content='upgrade-insecure-requests';document.head.appendChild(m);}if(window.top!==window.self){try{window.top.location=window.self.location.href;}catch(e){document.documentElement.style.display='none';}}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1a33">
+<meta name="description" content="Microcredenciales docentes de Ágora Pedagógica: resultados de aprendizaje explícitos, evaluación auténtica con rúbrica, insignia digital verificable y rutas apilables. Iniciativa independiente de formación continua.">
+<title>Microcredenciales | Ágora Pedagógica</title>
+<link rel="canonical" href="https://agorapedagogica.com/microcredenciales/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ágora Pedagógica">
+<meta property="og:title" content="Microcredenciales docentes | Ágora Pedagógica">
+<meta property="og:description" content="Seis microcredenciales con evidencia aplicada al aula, insignia digital verificable y rutas apilables.">
+<meta property="og:url" content="https://agorapedagogica.com/microcredenciales/">
+<meta property="og:image" content="https://agorapedagogica.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://agorapedagogica.com/og-image.png">
+<!-- Aplica el tema guardado antes de pintar (evita parpadeo) -->
+<script>try{var t=localStorage.getItem('agora-tema');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<style>
+/* =====================================================================
+   1. TOKENS — misma paleta e identidad de agorapedagogica.com
+   ===================================================================== */
+:root{
+  --navy:#0f1a33; --teal:#14716b; --gold:#e2b254; --gold-ink:#a17b3f;
+  --ink:#131c30; --paper:#f2f4f9; --surface:#fff; --soft:#e6e9f1; --soft-2:#dee3ee;
+  --muted:#56637d; --line:#d6dce8; --on-navy:#c3c9d6; --focus:#a97724;
+  --ok:#1d6b43; --ok-bg:#e3f2ea; --bad:#9b2c2c; --bad-bg:#f8e6e6;
+  --shadow:0 18px 40px #0f1a3314;
+  color-scheme:light;
+}
+/* Modo oscuro: automático según el sistema, salvo elección manual */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --navy:#0a1226; --teal:#5cc0b5; --gold:#e2b254; --gold-ink:#e2c07c;
+    --ink:#e8ecf5; --paper:#0d1529; --surface:#141f3a; --soft:#111b33; --soft-2:#1b2746;
+    --muted:#a9b3c8; --line:#27324f; --on-navy:#b9c1d4; --focus:#e2b254;
+    --ok:#7fd3a6; --ok-bg:#12352a; --bad:#f2a3a3; --bad-bg:#3a1b22;
+    --shadow:0 18px 40px #0006; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --navy:#0a1226; --teal:#5cc0b5; --gold:#e2b254; --gold-ink:#e2c07c;
+  --ink:#e8ecf5; --paper:#0d1529; --surface:#141f3a; --soft:#111b33; --soft-2:#1b2746;
+  --muted:#a9b3c8; --line:#27324f; --on-navy:#b9c1d4; --focus:#e2b254;
+  --ok:#7fd3a6; --ok-bg:#12352a; --bad:#f2a3a3; --bad-bg:#3a1b22;
+  --shadow:0 18px 40px #0006; color-scheme:dark;
+}
+
+/* =====================================================================
+   2. BASE (heredada del sitio actual)
+   ===================================================================== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;font:16px/1.7 Inter,'Segoe UI',Arial,sans-serif;background:var(--paper);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+h1,h2,h3,h4,p{margin:0}
+h1,h2{font-weight:500;letter-spacing:-1.6px;line-height:1.1}
+h1{font-size:clamp(38px,5vw,68px)}
+h2{font-size:clamp(30px,3.4vw,46px)}
+h3{font-size:19px;font-weight:600;line-height:1.4}
+p{color:var(--muted)}
+em.serif{font-family:"Source Serif 4",Georgia,serif;color:var(--gold-ink);font-weight:400}
+.wrap{max-width:1200px;padding:0 20px;margin:auto}
+.skip{position:absolute;top:-100px;left:10px;background:var(--surface);padding:12px;z-index:100}
+.skip:focus{top:0}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2.5px;color:var(--teal);font-weight:650;display:block;margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:13px 22px;background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:6px;font:600 13px/1.5 Inter,sans-serif;cursor:pointer}
+.btn.light{background:var(--gold);color:#0f1a33;border-color:var(--gold)}
+.btn.outline{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.08)}
+section.block{padding:56px 0}
+.band{background:var(--soft);border-block:1px solid var(--line)}
+.sectionhead{display:grid;gap:22px;margin-bottom:30px}
+.sectionhead p{font-size:15px;max-width:620px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Header y navegación (mobile-first) */
+header{position:sticky;top:0;background:color-mix(in srgb,var(--paper) 94%,transparent);border-bottom:1px solid var(--line);z-index:10;backdrop-filter:blur(12px)}
+.head{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:14px}
+.logo img{display:block;height:30px;width:auto}
+.logo .on-dark{display:none}
+.nav{display:none;gap:22px;align-items:center;font-size:12px;font-weight:600}
+.nav a:hover{color:var(--gold-ink)}
+.nav a[aria-current="page"]{color:var(--teal)}
+.head-tools{display:flex;align-items:center;gap:8px}
+.theme-toggle{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:17px}
+.mobile{position:relative}
+.mobile summary{padding:8px 12px;border:1px solid var(--line);border-radius:5px;cursor:pointer;font-size:13px;font-weight:600;list-style:none}
+.mobile summary::-webkit-details-marker{display:none}
+.mobile nav{position:absolute;top:50px;right:0;width:230px;background:var(--paper);padding:12px;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:8px}
+.mobile nav a{display:block;padding:9px 12px;font-size:13px}
+
+/* Hero de la sección */
+.mc-hero{padding:44px 0 34px;display:grid;gap:30px}
+.mc-hero p.lead{font-size:16px;max-width:640px;margin:22px 0 26px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.crumbs{font-size:12px;color:var(--muted);margin-bottom:22px}
+.crumbs a{text-decoration:underline}
+.figures{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding:22px 0;border-block:1px solid var(--line)}
+.figures b{display:block;font:30px "Source Serif 4",Georgia;color:var(--ink)}
+.figures span{font-size:12px;color:var(--muted)}
+
+/* =====================================================================
+   3. BLOQUE 1 — Pestañas de fundamento normativo
+   ===================================================================== */
+.definition{font:clamp(20px,2.2vw,26px)/1.45 "Source Serif 4",Georgia;color:var(--ink);max-width:880px;margin-bottom:34px}
+.definition strong{color:var(--gold-ink);font-weight:500}
+.tabs{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.tablist{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--line)}
+.tab{all:unset;cursor:pointer;padding:18px 22px;display:grid;gap:4px;border-bottom:1px solid var(--line);position:relative}
+.tab:last-child{border-bottom:0}
+.tab small{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}
+.tab span{font-size:15px;font-weight:600}
+.tab[aria-selected="true"]{background:var(--soft)}
+.tab[aria-selected="true"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
+.tab:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.tabpanel{padding:28px 24px;display:grid;gap:22px}
+.tabpanel[hidden]{display:none}
+.tabpanel h3{font:26px/1.25 "Source Serif 4",Georgia;font-weight:500}
+.tabpanel ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.tabpanel li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:14px;color:var(--muted)}
+.tabpanel li::before{content:"◆";color:var(--gold-ink);font-size:11px;padding-top:4px}
+.tabpanel li b{color:var(--ink);font-weight:600}
+.source{font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px}
+.source a{text-decoration:underline;overflow-wrap:anywhere}
+.ethics{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:16px;padding:22px 24px;border-radius:12px;background:var(--navy);color:#fff;border-left:5px solid var(--gold)}
+.ethics .ico{font:30px "Source Serif 4",Georgia;color:var(--gold);line-height:1}
+.ethics h3{font-size:16px;margin-bottom:6px}
+.ethics p{color:var(--on-navy);font-size:14px}
+.ethics p+p{margin-top:8px}
+
+/* =====================================================================
+   4. BLOQUE 2 — Anatomía de la insignia
+   ===================================================================== */
+.anatomy{display:grid;gap:28px;align-items:start}
+.badge-card{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:var(--shadow);display:grid;gap:20px;justify-items:center}
+.badge-svg{width:min(260px,72vw);height:auto}
+.badge-svg .part{transition:opacity .25s,filter .25s}
+.badge-card[data-active] .badge-svg .part{opacity:.35}
+.badge-card[data-active="name"] .badge-svg .p-name,
+.badge-card[data-active="issuer"] .badge-svg .p-issuer,
+.badge-card[data-active="outcomes"] .badge-svg .p-outcomes,
+.badge-card[data-active="criteria"] .badge-svg .p-criteria,
+.badge-card[data-active="meta"] .badge-svg .p-meta{opacity:1;filter:drop-shadow(0 0 6px #e2b254aa)}
+.assertion{width:100%;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px;font-size:12px}
+.assertion div{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:6px 8px;border-radius:6px;transition:background .2s}
+.assertion dt{color:var(--muted);font-weight:600;letter-spacing:.4px}
+.assertion dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
+.assertion code{font:12px ui-monospace,Consolas,monospace}
+.assertion div.is-active{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.badge-card figcaption{font-size:11px;color:var(--muted);text-align:center}
+.metalist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.metalist button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:38px 1fr 20px;align-items:center;gap:12px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.metalist button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.metalist button[aria-expanded="true"]{border-color:var(--gold);border-radius:10px 10px 0 0}
+.metalist .n{font:22px "Source Serif 4",Georgia;color:var(--gold-ink)}
+.metalist .t{font-weight:600;font-size:14px}
+.metalist .chev{transition:transform .2s;color:var(--muted)}
+.metalist button[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.metadetail{padding:16px 18px 18px 68px;background:var(--surface);border:1px solid var(--gold);border-top:0;border-radius:0 0 10px 10px;font-size:13px;color:var(--muted)}
+.metadetail[hidden]{display:none}
+.metadetail ul{margin:8px 0 0;padding-left:18px}
+.metadetail code{font:12px ui-monospace,Consolas,monospace;color:var(--ink)}
+
+/* =====================================================================
+   5. BLOQUE 3 — Ruta de apilabilidad
+   ===================================================================== */
+.stack-wrap{display:grid;gap:26px}
+.stack{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.stack header{position:static;background:none;border:0;backdrop-filter:none;margin-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.stack header small{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}
+.stack header h3{font:24px "Source Serif 4",Georgia;font-weight:500}
+.flow{display:grid;grid-template-columns:1fr;gap:0;align-items:center;list-style:none;margin:0;padding:0}
+.node{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px 18px;position:relative}
+.node small{display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);font-weight:650}
+.node b{display:block;font-size:14px;margin:4px 0 2px}
+.node span{font-size:12px;color:var(--muted)}
+.node .alone{display:inline-block;margin-top:8px;font-size:10px;padding:3px 8px;border:1px solid var(--line);border-radius:20px;color:var(--muted)}
+.joint{display:grid;place-items:center;height:34px;color:var(--gold-ink);font:22px "Source Serif 4",Georgia}
+.joint.arrow{height:44px;font-size:26px}
+.node.final{background:var(--navy);color:#fff;border:2px solid var(--gold);text-align:center}
+.node.final small{color:var(--gold)}
+.node.final b{font:21px/1.3 "Source Serif 4",Georgia;font-weight:500;margin:6px 0}
+.node.final span{color:var(--on-navy)}
+.node.final .seal{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);font:26px "Source Serif 4",Georgia;margin-bottom:6px}
+.stack .total{margin-top:16px;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 18px}
+.stack .total b{color:var(--ink)}
+
+/* =====================================================================
+   6. BLOQUE 4 — Recorrido del docente
+   ===================================================================== */
+.journey{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:paso}
+.journey li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;grid-template-columns:48px 1fr;gap:4px 16px;position:relative}
+.journey .num{grid-row:span 3;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--navy);color:var(--gold);font:22px "Source Serif 4",Georgia}
+.journey h3{font-size:16px}
+.journey p{font-size:13px}
+.journey .tag{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal);font-weight:650;margin-top:6px}
+
+/* =====================================================================
+   7. BLOQUE 5 — Validador público
+   ===================================================================== */
+.validator{display:grid;gap:26px;align-items:start}
+.vform{background:var(--navy);color:#fff;border-radius:16px;padding:28px}
+.vform h3{font:26px "Source Serif 4",Georgia;font-weight:500;margin-bottom:10px}
+.vform p{color:var(--on-navy);font-size:14px}
+.vform label{display:block;font-size:12px;font-weight:600;letter-spacing:.5px;margin:22px 0 8px;color:#fff}
+.vrow{display:flex;flex-wrap:wrap;gap:10px}
+.vrow input{flex:1 1 220px;min-width:0;padding:14px 16px;border-radius:6px;border:1px solid #ffffff40;background:#ffffff12;color:#fff;font:600 15px ui-monospace,Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+.vrow input::placeholder{color:#c3c9d6;font-weight:400}
+.vrow input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hint{font-size:12px!important;margin-top:10px}
+.samples{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.samples button{all:unset;cursor:pointer;font:12px ui-monospace,Consolas,monospace;padding:6px 10px;border:1px dashed #ffffff55;border-radius:5px;color:#f3e2bb}
+.samples button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.demo-flag{display:inline-block;margin-top:18px;font-size:11px;padding:5px 10px;border-radius:20px;background:#e2b25426;color:var(--gold);border:1px solid #e2b25466}
+.vresult{min-height:280px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;display:grid;align-content:start;gap:16px}
+.vresult .empty{display:grid;place-items:center;text-align:center;gap:10px;min-height:220px;color:var(--muted);font-size:14px}
+.vresult .empty b{font:40px "Source Serif 4",Georgia;color:var(--line)}
+.status{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;font-weight:600;font-size:14px}
+.status.ok{background:var(--ok-bg);color:var(--ok)}
+.status.bad{background:var(--bad-bg);color:var(--bad)}
+.status .dot{font-size:18px}
+.ficha{margin:0;display:grid;gap:0}
+.ficha div{display:grid;grid-template-columns:1fr;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ficha dt{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.ficha dd{margin:0;font-size:14px;overflow-wrap:anywhere}
+.ficha dd code{font:12px ui-monospace,Consolas,monospace}
+.ficha ul{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+.vnote{font-size:11px!important}
+
+/* =====================================================================
+   8. CATÁLOGO (6 microcredenciales) — mismo lenguaje de tarjetas .route
+   ===================================================================== */
+.routes{display:grid;grid-template-columns:1fr;gap:18px}
+.route{background:var(--surface);border:1px solid var(--line);border-radius:11px;overflow:hidden;display:flex;flex-direction:column}
+.route .top{padding:24px;background:var(--tone,#dee3ee);min-height:132px;position:relative;color:#131c30}
+.route .symbol{font:42px "Source Serif 4",Georgia;position:absolute;right:22px;bottom:12px;color:#fff9}
+.route .top small{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#4e566a}
+.route h3{font-size:20px;font-weight:500;max-width:240px;margin-top:12px;position:relative}
+.route .body{padding:22px;display:flex;flex-direction:column;flex:1;gap:12px}
+.route p{font-size:13px}
+.route .ra{font-size:12px;color:var(--muted);border-left:3px solid var(--gold);padding-left:10px}
+.route .ra b{color:var(--ink);font-weight:600}
+.route .chips{display:flex;flex-wrap:wrap;gap:6px}
+.route .chips span{font-size:10px;padding:3px 8px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}
+.route .chips .r{border-color:var(--gold);color:var(--gold-ink)}
+.route .meta{font-size:11px;color:var(--muted);margin-top:auto}
+.route .btn{width:100%;margin-top:6px}
+
+/* FAQ */
+.faq details{padding:18px 0;border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:600;font-size:14px}
+.faq details p{font-size:13px;margin:12px 0 0}
+
+/* Footer (igual al sitio) */
+footer{background:#101b35;color:#d5dae7;padding:40px 0 25px}
+.footrow{display:flex;flex-direction:column;gap:24px}
+footer p,footer a{font-size:11px;color:#b4baca}
+footer .logo img{height:30px;margin-bottom:12px}
+footer .fine{border-top:1px solid #ffffff20;margin-top:25px;padding-top:18px;display:flex;flex-direction:column;gap:8px;font-size:10px;color:#9fa7ba}
+
+/* =====================================================================
+   9. BREAKPOINTS (mobile-first → tablet → escritorio)
+   ===================================================================== */
+@media (min-width:681px){
+  .wrap{padding:0 30px}
+  section.block{padding:80px 0}
+  .figures{grid-template-columns:repeat(4,1fr)}
+  .tablist{grid-template-columns:repeat(3,1fr)}
+  .tab{border-bottom:0;border-right:1px solid var(--line)}
+  .tab:last-child{border-right:0}
+  .tab[aria-selected="true"]::before{top:auto;right:0;width:auto;height:4px}
+  .tabpanel{grid-template-columns:1.1fr 1fr;padding:34px}
+  .tabpanel .source{grid-column:1/-1}
+  .routes{grid-template-columns:repeat(2,1fr)}
+  .journey{grid-template-columns:repeat(2,1fr)}
+  .ficha div{grid-template-columns:160px 1fr;gap:14px}
+  .logo img{height:37px}
+  .footrow{flex-direction:row;justify-content:space-between}
+  footer .fine{flex-direction:row;justify-content:space-between}
+}
+@media (min-width:951px){
+  .nav{display:flex}
+  .mobile{display:none}
+  .head{min-height:88px}
+  .mc-hero{grid-template-columns:1.25fr 1fr;align-items:end;padding:70px 0 44px}
+  .sectionhead{grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:38px}
+  .anatomy{grid-template-columns:.9fr 1.1fr;gap:44px}
+  .validator{grid-template-columns:1fr 1.1fr;gap:36px}
+  .routes{grid-template-columns:repeat(3,1fr)}
+  /* Flujo horizontal de apilabilidad */
+  .flow{grid-template-columns:1fr 34px 1fr 34px 1fr 56px 1.25fr}
+  .joint{height:auto}
+  .joint.arrow{height:auto}
+  /* Recorrido horizontal con conectores */
+  .journey{grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .journey li{border:0;border-right:1px solid var(--line);border-radius:0;grid-template-columns:1fr;padding:28px 24px}
+  .journey li:last-child{border-right:0}
+  .journey .num{grid-row:auto;margin-bottom:14px}
+  .journey li:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:38px;width:22px;height:22px;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);border-radius:50%;font-size:12px;color:var(--gold-ink);z-index:1}
+}
+/* Logo según tema */
+:root[data-theme="dark"] .logo .on-light{display:none}
+:root[data-theme="dark"] .logo .on-dark{display:block}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .logo .on-light{display:none}
+  :root:not([data-theme="light"]) .logo .on-dark{display:block}
+  :root:not([data-theme="light"]) .route .top{filter:saturate(.85) brightness(.92)}
+}
+:root[data-theme="dark"] .route .top{filter:saturate(.85) brightness(.92)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- ============================ ENCABEZADO ============================ -->
+<header>
+  <div class="wrap head">
+    <a class="logo" href="/" aria-label="Ágora Pedagógica, inicio">
+      <img class="on-light" src="/assets/agora-logo-claro.svg" alt="Ágora Pedagógica" width="257" height="37">
+      <img class="on-dark" src="/assets/agora-logo-oscuro.svg" alt="" width="257" height="37">
+    </a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="/#nosotros">Nosotros</a>
+      <a href="/#modelo">Modelo formativo</a>
+      <a href="/microcredenciales/" aria-current="page">Microcredenciales</a>
+      <a href="#validador">Validar credencial</a>
+      <a href="/#contacto">Contacto</a>
+      <a class="btn" href="/registro/">Lista de espera ↗</a>
+    </nav>
+    <div class="head-tools">
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Cambiar a modo oscuro" title="Cambiar tema"><span aria-hidden="true">◐</span></button>
+      <details class="mobile"><summary>Menú</summary>
+        <nav aria-label="Navegación móvil">
+          <a href="/">← Inicio</a>
+          <a href="#fundamento">Fundamento</a>
+          <a href="#insignia">Insignia digital</a>
+          <a href="#rutas">Rutas apilables</a>
+          <a href="#recorrido">Recorrido</a>
+          <a href="#validador">Validar credencial</a>
+          <a href="#catalogo">Catálogo</a>
+          <a href="/registro/">Lista de espera ↗</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+<!-- ============================ HERO ============================ -->
+<div class="wrap">
+  <section class="mc-hero" aria-labelledby="mc-title">
+    <div>
+      <p class="crumbs"><a href="/">Inicio</a> / Microcredenciales</p>
+      <span class="eyebrow">Microcredenciales docentes</span>
+      <h1 id="mc-title">Lo aprendido se<br>reconoce cuando<br><em class="serif">se demuestra en el aula.</em></h1>
+      <p class="lead">Cada microcredencial de Ágora Pedagógica certifica un conjunto acotado de competencias docentes, evaluado mediante una evidencia aplicada a tu contexto y registrado en una insignia digital que cualquier persona puede verificar.</p>
+      <div class="actions">
+        <a class="btn" href="#catalogo">Ver las 6 microcredenciales <span aria-hidden="true">↓</span></a>
+        <a class="btn outline" href="#validador">Validar una credencial</a>
+      </div>
+    </div>
+    <div class="figures" role="list" aria-label="Cifras del catálogo">
+      <div role="listitem"><b>6</b><span>Microcredenciales</span></div>
+      <div role="listitem"><b>44</b><span>Lecciones</span></div>
+      <div role="listitem"><b>28</b><span>Cápsulas en video</span></div>
+      <div role="listitem"><b>2</b><span>Rutas apilables</span></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== BLOQUE 1 · FUNDAMENTO ===================== -->
+<section class="block band" id="fundamento" aria-labelledby="b1-title">
+  <div class="wrap">
+    <div class="sectionhead">
+      <div><span class="eyebrow">01 · Fundamento conceptual</span><h2 id="b1-title">¿Qué es una microcredencial<br>en Ágora Pedagógica?</h2></div>
+      <p>Tomamos como referencia tres marcos que hoy orientan la discusión sobre microcredenciales en la región y en Ecuador. Los usamos como criterios de diseño, no como avales: la nota de transparencia al final de este bloque precisa el alcance.</p>
+    </div>
+    <p class="definition">Una microcredencial es el <strong>registro verificable de un aprendizaje acotado</strong>: declara qué resultados alcanzó la persona, cómo fueron evaluados y quién los certifica, en un formato digital que puede conservarse, compartirse y sumarse a otros.</p>
+
+    <div class="tabs" data-tabs>
+      <div class="tablist" role="tablist" aria-label="Marcos de referencia">
+        <button class="tab" role="tab" id="tab-unesco" aria-controls="panel-unesco" aria-selected="true" tabindex="0"><small>Estándar internacional y LATAM</small><span>UNESCO IESALC</span></button>
+        <button class="tab" role="tab" id="tab-caces" aria-controls="panel-caces" aria-selected="false" tabindex="-1"><small>Calidad evaluativa</small><span>Enfoque CACES</span></button>
+        <button class="tab" role="tab" id="tab-ces" aria-controls="panel-ces" aria-selected="false" tabindex="-1"><small>Portabilidad digital</small><span>Referencia CES Ecuador</span></button>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-unesco" aria-labelledby="tab-unesco" tabindex="0">
+        <div><h3>Aprendizaje a lo largo de la vida, por módulos</h3><p style="margin-top:12px;font-size:14px">UNESCO IESALC impulsa un marco de referencia común para las microcredenciales en América Latina y el Caribe, que todavía se encuentra en construcción y consulta regional. Adoptamos sus principios como criterios de diseño.</p></div>
+        <ul>
+          <li><span><b>Modularidad.</b> Cada microcredencial es una unidad completa, con propósito propio.</span></li>
+          <li><span><b>Competencias demostrables.</b> Resultados de aprendizaje observables en la práctica docente, no horas de asistencia.</span></li>
+          <li><span><b>Interoperabilidad.</b> Metadatos legibles por personas y por sistemas, en estándar abierto.</span></li>
+          <li><span><b>Aprendizaje a lo largo de la vida.</b> Acceso flexible para docentes en ejercicio, a su ritmo.</span></li>
+        </ul>
+        <p class="source">Referencia: UNESCO IESALC, <a href="https://unesdoc.unesco.org/ark:/48223/pf0000393794" target="_blank" rel="noopener noreferrer"><cite>Mapping micro-credentials in Latin America and the Caribbean: towards a common framework</cite></a>, y curso «Microcredenciales en ALC: diseño y calidad» del <a href="https://campus.iesalc.unesco.org/" target="_blank" rel="noopener noreferrer">Campus IESALC</a>.</p>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-caces" aria-labelledby="tab-caces" tabindex="0" hidden>
+        <div><h3>Resultados explícitos, evidencia auténtica, rúbrica pública</h3><p style="margin-top:12px;font-size:14px">El CACES evalúa instituciones, carreras y programas; no acredita cursos de formación continua. De su enfoque tomamos la lógica de coherencia entre resultados de aprendizaje, actividades y evaluación.</p></div>
+        <ul>
+          <li><span><b>Resultados de aprendizaje explícitos</b> publicados antes de iniciar cada microcredencial.</span></li>
+          <li><span><b>Evaluación auténtica:</b> una evidencia diseñada para tu aula, tu nivel y tu contexto.</span></li>
+          <li><span><b>Rúbrica transparente</b> de 4 criterios × 4 niveles (16 puntos); se requiere <b>mínimo 12/16</b>.</span></li>
+          <li><span><b>Retroalimentación con oportunidad de mejora</b>, coherente con el momento «Mejorar» del modelo formativo.</span></li>
+        </ul>
+        <p class="source">Referencia: Consejo de Aseguramiento de la Calidad de la Educación Superior (CACES), modelos de evaluación externa. Uso orientativo, sin aval.</p>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-ces" aria-labelledby="tab-ces" tabindex="0" hidden>
+        <div><h3>Digital, verificable, portable y acumulable</h3><p style="margin-top:12px;font-size:14px">El 24 de septiembre de 2026, el CES expidió el <i>Reglamento para la Oferta, Emisión y Registro de Microcredenciales en el Sistema de Educación Superior</i> (RPC-SE-14-No.038-2026). Seguimos sus principios técnicos de formato.</p></div>
+        <ul>
+          <li><span><b>Formato digital</b> emitido desde el campus, sin certificados en papel.</span></li>
+          <li><span><b>Verificable en internet</b> mediante código único y validador público.</span></li>
+          <li><span><b>Portable:</b> exportable a mochilas de insignias, LinkedIn y CV digital.</span></li>
+          <li><span><b>Acumulable:</b> tres microcredenciales de una ruta conforman una insignia integradora.</span></li>
+        </ul>
+        <p class="source">Referencia: CES, Resolución RPC-SE-14-No.038-2026. El reglamento rige para las instituciones del Sistema de Educación Superior y fija, de forma referencial, entre 25 y 100 horas de actividad. Las microcredenciales de Ágora (4 a 8 horas) están fuera de ese ámbito y de ese rango.</p>
+      </div>
+    </div>
+
+    <aside class="ethics" aria-labelledby="ethics-title">
+      <div class="ico" aria-hidden="true">i</div>
+      <div>
+        <h3 id="ethics-title">Nota de transparencia</h3>
+        <p>Ágora Pedagógica es una iniciativa independiente de formación docente continua creada por el Dr. John Fernando Granados Romero; no es una institución de educación superior. Sus microcredenciales son <b style="color:#fff">constancias internas de aprovechamiento con código verificable</b>: no son títulos oficiales, no se registran en la Senescyt y no cuentan con aval del CES ni del CACES.</p>
+        <p>Decimos esto con claridad porque es lo que hace confiable una credencial: lo que certifica está descrito, evaluado y puede comprobarse.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===================== BLOQUE 2 · INSIGNIA ===================== -->
+<section class="block" id="insignia" aria-labelledby="b2-title">
+  <div class="wrap">
+    <div class="sectionhead">
+      <div><span class="eyebrow">02 · Anatomía de la insignia digital</span><h2 id="b2-title">Una insignia que<br>explica lo que certifica.</h2></div>
+      <p>Cada credencial se emite desde el campus en Moodle como insignia en estándar abierto Open Badges. La imagen es solo la portada: el valor está en los metadatos que la acompañan. Selecciona cada componente para ver dónde aparece.</p>
+    </div>
+
+    <div class="anatomy">
+      <!-- Mockup de la insignia -->
+      <figure class="badge-card" id="badgeCard">
+        <svg class="badge-svg" viewBox="0 0 260 300" role="img" aria-labelledby="badge-t badge-d">
+          <title id="badge-t">Insignia de ejemplo: Evaluación auténtica y retroalimentación</title>
+          <desc id="badge-d">Sello circular azul noche con borde dorado, monograma Á al centro, cinta con el nombre de la credencial y código de verificación en la base.</desc>
+          <defs>
+            <path id="ringPath" d="M36,130 A94,94 0 0 1 224,130"/>
+          </defs>
+          <g class="part p-issuer">
+            <circle cx="130" cy="130" r="112" fill="#0f1a33" stroke="#e2b254" stroke-width="5"/>
+            <circle cx="130" cy="130" r="78" fill="none" stroke="#e2b25466" stroke-width="1.5" stroke-dasharray="3 6"/>
+            <text font-family="Inter,Arial" font-size="12" font-weight="600" letter-spacing="4" fill="#e2b254" text-anchor="middle"><textPath href="#ringPath" startOffset="50%">ÁGORA PEDAGÓGICA</textPath></text>
+          </g>
+          <g class="part p-outcomes">
+            <text x="130" y="138" text-anchor="middle" font-family="'Source Serif 4',Georgia" font-size="66" fill="#f6e5b8">Á</text>
+            <path d="M104 160h52" stroke="#e2b254" stroke-width="1.5"/>
+            <text x="130" y="176" text-anchor="middle" font-family="Inter,Arial" font-size="8.5" letter-spacing="1.5" fill="#c3c9d6">4 RESULTADOS · EVIDENCIA</text>
+          </g>
+          <g class="part p-criteria">
+            <text x="130" y="72" text-anchor="middle" font-family="Inter,Arial" font-size="13" fill="#e2b254" letter-spacing="6">★★★</text>
+          </g>
+          <g class="part p-name">
+            <path d="M28 208h204l-14 18 14 18H28l14-18z" fill="#e2b254"/>
+            <text x="130" y="224" text-anchor="middle" font-family="Inter,Arial" font-size="11" font-weight="700" fill="#0f1a33">EVALUACIÓN AUTÉNTICA</text>
+            <text x="130" y="237" text-anchor="middle" font-family="Inter,Arial" font-size="9" font-weight="600" fill="#0f1a33">Y RETROALIMENTACIÓN</text>
+          </g>
+          <g class="part p-meta">
+            <rect x="62" y="260" width="136" height="26" rx="13" fill="none" stroke="#99a3bb"/>
+            <text x="130" y="277" text-anchor="middle" font-family="Consolas,monospace" font-size="11" fill="currentColor">AGORA-2026-7K3Q</text>
+          </g>
+        </svg>
+        <dl class="assertion" aria-label="Metadatos de la insignia de ejemplo">
+          <div data-field="name"><dt>Credencial</dt><dd>Evaluación auténtica y retroalimentación</dd></div>
+          <div data-field="issuer"><dt>Emisor</dt><dd>Ágora Pedagógica · agorapedagogica.com</dd></div>
+          <div data-field="outcomes"><dt>Competencia</dt><dd>Diseña instrumentos de evaluación auténtica y utiliza la retroalimentación para orientar la mejora</dd></div>
+          <div data-field="criteria"><dt>Criterios</dt><dd>100% lecciones · ≥80% evaluación · ≥12/16 rúbrica</dd></div>
+          <div data-field="meta"><dt>Horas · Emisión</dt><dd>4 h estimadas · 2026-12-15</dd></div>
+          <div data-field="meta"><dt>Código</dt><dd><code>AGORA-2026-7K3Q</code></dd></div>
+        </dl>
+        <figcaption>Ejemplo ilustrativo. La insignia definitiva se genera en el campus Moodle.</figcaption>
+      </figure>
+
+      <!-- Lista interactiva de metadatos -->
+      <ol class="metalist" id="metalist">
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="md-name" data-target="name"><span class="n" aria-hidden="true">01</span><span class="t">Denominación de la credencial y emisor</span><span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="metadetail" id="md-name" hidden>Nombre de la microcredencial tal como figura en el catálogo y el emisor, <b>Ágora Pedagógica</b>, con su dominio oficial. El emisor se identifica con un perfil público que enlaza a esta página de transparencia.</div>
+        </li>
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="md-outcomes" data-target="outcomes"><span class="n" aria-hidden="true">02</span><span class="t">Resultados de aprendizaje y competencias demostradas</span><span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="metadetail" id="md-outcomes" hidden>Cada insignia declara la competencia docente certificada y sus resultados de aprendizaje, redactados con verbos observables. Así, un evaluador externo sabe qué puede hacer la persona, no solo qué curso tomó.</div>
+        </li>
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="md-criteria" data-target="criteria"><span class="n" aria-hidden="true">03</span><span class="t">Criterios de evaluación superados</span><span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="metadetail" id="md-criteria" hidden>La insignia solo se emite cuando se cumplen los tres criterios:
+            <ul><li>100% de las lecciones y reflexiones completadas.</li><li>Al menos 80% en la evaluación de comprensión.</li><li>Al menos 12/16 en la rúbrica del proyecto aplicado.</li></ul>
+          </div>
+        </li>
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="md-meta" data-target="meta"><span class="n" aria-hidden="true">04</span><span class="t">Carga horaria, fecha de emisión y código único</span><span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="metadetail" id="md-meta" hidden>Horas estimadas de estudio, reflexión y proyecto; fecha de emisión; y un código de verificación (por ejemplo, <code>AGORA-2026-7K3Q</code>). El código combina el año de emisión con cuatro caracteres aleatorios, sin letras ni números que se confundan (O/0, I/1), de modo que no puede deducirse a partir de otro código. Cada código está asociado a un identificador único del registro. Ese código es el «ID de la credencial» que LinkedIn solicita en <i>Licencias y certificaciones</i>, junto con la URL de este validador.</div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BLOQUE 3 · APILABILIDAD ===================== -->
+<section class="block band" id="rutas" aria-labelledby="b3-title">
+  <div class="wrap">
+    <div class="sectionhead">
+      <div><span class="eyebrow">03 · Ruta de apilabilidad</span><h2 id="b3-title">Cada pieza vale sola.<br><em class="serif">Juntas, cuentan una trayectoria.</em></h2></div>
+      <p>Puedes cursar una sola microcredencial y obtener su insignia. Si completas las tres de una ruta, el campus emite automáticamente una insignia integradora que muestra un recorrido formativo coherente.</p>
+    </div>
+
+    <div class="stack-wrap">
+      <article class="stack" aria-labelledby="ruta-a">
+        <header><h3 id="ruta-a">Ruta A · Diseño pedagógico e innovación en el aula</h3><small>3 microcredenciales → 1 insignia integradora</small></header>
+        <ol class="flow">
+          <li class="node"><small>Didáctica</small><b>Diseño de experiencias de aprendizaje</b><span>4 lecciones · 5 h</span><br><span class="alone">Insignia propia</span></li>
+          <li class="joint" aria-hidden="true">+</li>
+          <li class="node"><small>Metodologías activas</small><b>Aprender haciendo: ABP y desafíos</b><span>6 lecciones · 6 h</span><br><span class="alone">Insignia propia</span></li>
+          <li class="joint" aria-hidden="true">+</li>
+          <li class="node"><small>Evaluación</small><b>Evaluación auténtica y retroalimentación</b><span>4 lecciones · 4 h</span><br><span class="alone">Insignia propia</span></li>
+          <li class="joint arrow" aria-hidden="true">→</li>
+          <li class="node final"><span class="seal" aria-hidden="true">Á</span><small>Insignia integradora de ruta</small><b>Diseño Pedagógico e Innovación en el Aula</b><span>Se desbloquea al completar las tres</span></li>
+        </ol>
+        <p class="total"><span><b>14 lecciones</b> · 15 h estimadas</span><span>Producto integrador: secuencia didáctica con ABP evaluada con rúbrica propia</span></p>
+      </article>
+
+      <article class="stack" aria-labelledby="ruta-b">
+        <header><h3 id="ruta-b">Ruta B · Docencia inclusiva con criterio digital</h3><small>3 microcredenciales → 1 insignia integradora</small></header>
+        <ol class="flow">
+          <li class="node"><small>Pedagogía</small><b>Fundamentos de la pedagogía</b><span>22 lecciones · 8 h</span><br><span class="alone">Insignia propia</span></li>
+          <li class="joint" aria-hidden="true">+</li>
+          <li class="node"><small>Educación inclusiva</small><b>Aulas accesibles, aprendizaje para todos</b><span>4 lecciones · 4 h</span><br><span class="alone">Insignia propia</span></li>
+          <li class="joint" aria-hidden="true">+</li>
+          <li class="node"><small>IA para la educación</small><b>IA educativa con criterio docente</b><span>4 lecciones · 5 h</span><br><span class="alone">Insignia propia</span></li>
+          <li class="joint arrow" aria-hidden="true">→</li>
+          <li class="node final"><span class="seal" aria-hidden="true">Á</span><small>Insignia integradora de ruta</small><b>Docencia Inclusiva con Criterio Digital</b><span>Se desbloquea al completar las tres</span></li>
+        </ol>
+        <p class="total"><span><b>30 lecciones</b> · 17 h estimadas</span><span>Producto integrador: unidad accesible con uso supervisado de IA</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BLOQUE 4 · RECORRIDO ===================== -->
+<section class="block" id="recorrido" aria-labelledby="b4-title">
+  <div class="wrap">
+    <div class="sectionhead">
+      <div><span class="eyebrow">04 · El recorrido del docente</span><h2 id="b4-title">Cuatro pasos,<br>del estudio a la evidencia.</h2></div>
+      <p>El recorrido traduce los cinco momentos del modelo formativo (problematizar, comprender, dialogar, aplicar y mejorar) en una experiencia sencilla dentro del campus.</p>
+    </div>
+    <ol class="journey">
+      <li><span class="num" aria-hidden="true">1</span><h3>Aprende a tu ritmo</h3><p>Lecciones breves, lecturas y cápsulas en video en el campus Moodle, con preguntas socráticas en cada unidad.</p><span class="tag">Problematizar · Comprender</span></li>
+      <li><span class="num" aria-hidden="true">2</span><h3>Aplica en tu aula</h3><p>Diseñas una evidencia práctica contextualizada y explicas las decisiones pedagógicas que la sostienen.</p><span class="tag">Dialogar · Aplicar</span></li>
+      <li><span class="num" aria-hidden="true">3</span><h3>Obtén tu Open Badge</h3><p>Con la rúbrica aprobada (≥12/16), el campus emite la insignia con sus metadatos y su código único.</p><span class="tag">Mejorar · Reconocer</span></li>
+      <li><span class="num" aria-hidden="true">4</span><h3>Comparte y valida</h3><p>Añádela a LinkedIn y a tu CV digital. Cualquier institución puede comprobarla en el validador público.</p><span class="tag">Portabilidad</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== BLOQUE 5 · VALIDADOR ===================== -->
+<section class="block band" id="validador" aria-labelledby="b5-title">
+  <div class="wrap">
+    <div class="sectionhead">
+      <div><span class="eyebrow">05 · Validador público</span><h2 id="b5-title">Verifica la autenticidad<br>de una credencial.</h2></div>
+      <p>Para instituciones, comisiones de evaluación y empleadores. Ingresa el código que figura en la insignia o en el perfil profesional del docente.</p>
+    </div>
+    <div class="validator">
+      <form class="vform" id="vform" novalidate>
+        <h3>Buscador de credenciales</h3>
+        <p>La consulta muestra el estado, la credencial, los criterios superados y la fecha de emisión.</p>
+        <label for="vcode">Código de verificación</label>
+        <div class="vrow">
+          <input id="vcode" name="code" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="AGORA-2026-7K3Q" maxlength="32" aria-describedby="vhint" required>
+          <button class="btn light" type="submit">Verificar</button>
+        </div>
+        <p class="hint" id="vhint">Formato: AGORA-AAAA-XXXX (año + 4 caracteres aleatorios). No distingue mayúsculas ni minúsculas.</p>
+        <div class="samples" aria-label="Códigos de demostración">
+          <button type="button" data-code="AGORA-2026-7K3Q">AGORA-2026-7K3Q</button>
+          <button type="button" data-code="AGORA-2026-R4XM">AGORA-2026-R4XM</button>
+          <button type="button" data-code="AGORA-2026-9ZZW">AGORA-2026-9ZZW</button>
+        </div>
+        <span class="demo-flag">Versión de demostración · registros ficticios</span>
+      </form>
+
+      <div class="vresult" id="vresult" aria-live="polite" aria-atomic="true">
+        <div class="empty"><b aria-hidden="true">⌕</b><span>La ficha de validación aparecerá aquí.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CATÁLOGO ===================== -->
+<section class="block" id="catalogo" aria-labelledby="cat-title">
+  <div class="wrap">
+    <div class="sectionhead">
+      <div><span class="eyebrow">Catálogo inicial</span><h2 id="cat-title">Seis microcredenciales.<br>Una competencia cada una.</h2></div>
+      <p>El campus abrirá en Moodle próximamente. Reserva tu cupo en la lista de espera y te avisaremos cuando se habilite la primera cohorte.</p>
+    </div>
+    <div class="routes" id="routes"><!-- Se genera desde CATALOGO (JS). Contenido sin JS: --><noscript><p>Activa JavaScript para ver el catálogo o visita la <a href="/#formacion" style="text-decoration:underline">oferta en la portada</a>.</p></noscript></div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="block band" aria-labelledby="faq-title">
+  <div class="wrap sectionhead" style="align-items:start">
+    <div><span class="eyebrow">Preguntas frecuentes</span><h2 id="faq-title">Sobre el<br>reconocimiento.</h2></div>
+    <div class="faq">
+      <details><summary>¿La microcredencial tiene validez oficial en Ecuador?</summary><p>No. Es una constancia interna de aprovechamiento de una iniciativa independiente. No es un título, no se registra en la Senescyt y no cuenta con aval del CES. Su valor está en que describe con precisión lo que certifica y puede verificarse públicamente.</p></details>
+      <details><summary>¿Puedo presentarla en mi institución o en concursos?</summary><p>Puedes incluirla como formación continua. La decisión de reconocerla corresponde a cada institución, que puede comprobarla en el validador.</p></details>
+      <details><summary>¿Qué pasa si no alcanzo 12/16 en la rúbrica?</summary><p>Recibes retroalimentación por criterio y puedes reenviar una versión mejorada de tu evidencia.</p></details>
+      <details><summary>¿Cómo la agrego a LinkedIn?</summary><p>En tu perfil, elige <i>Añadir sección → Licencias y certificaciones</i>. Escribe el nombre de la credencial, «Ágora Pedagógica» como entidad emisora, la fecha, el código como ID de la credencial y la URL del validador.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================ PIE ============================ -->
+<footer>
+  <div class="wrap">
+    <div class="footrow">
+      <div><a class="logo" href="/" aria-label="Ágora Pedagógica, inicio"><img src="/assets/agora-logo-oscuro.svg" alt="Ágora Pedagógica" width="222" height="32"></a><p>Formación docente con reflexión, propósito y evidencia.</p></div>
+      <div><p>Creado por el <a href="https://johngranadosromero.com/" style="text-decoration:underline">Dr. John Fernando Granados Romero</a> · <a href="/skills/" style="text-decoration:underline">Repositorio de 200 skills</a></p><a href="/#contacto">Contacto</a> · <a href="https://johngranadosromero.com/privacidad/">Política de privacidad</a></div>
+      <a href="#contenido">Volver arriba ↑</a>
+    </div>
+    <div class="fine"><span>© <span id="year">2026</span> Ágora Pedagógica · Iniciativa independiente de formación continua</span><span>Constancias internas de aprovechamiento · No equivalen a títulos oficiales</span></div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   Ágora Pedagógica · Microcredenciales — JS vanilla, sin dependencias
+   ===================================================================== */
+(function(){
+  'use strict';
+  var $ = function(s, c){ return (c||document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* ---------- 1. Catálogo (fuente única de datos) ---------- */
+  var CATALOGO = [
+    {slug:'pedagogia', area:'Pedagogía', simbolo:'◎', tono:'#dee3ee', titulo:'Fundamentos de la pedagogía', desc:'Comprende los fines de la educación y contrasta paradigmas con situaciones de tu práctica.', ra:'Argumenta decisiones pedagógicas a partir de paradigmas y fines educativos.', lecciones:22, horas:8, nivel:'Fundamental', ruta:'B'},
+    {slug:'metodologias', area:'Metodologías activas', simbolo:'◇', tono:'#f2e7d7', titulo:'Aprender haciendo: ABP y desafíos', desc:'Organiza proyectos auténticos, preguntas retadoras, trabajo colaborativo y evaluación por hitos.', ra:'Diseña un proyecto ABP con pregunta guía, hitos y productos.', lecciones:6, horas:6, nivel:'Intermedio', ruta:'A'},
+    {slug:'didactica', area:'Didáctica', simbolo:'▤', tono:'#e0e8f0', titulo:'Diseño de experiencias de aprendizaje', desc:'Alinea resultados, actividades y evidencias para construir secuencias claras y accesibles.', ra:'Construye una secuencia didáctica alineada constructivamente.', lecciones:4, horas:5, nivel:'Fundamental', ruta:'A'},
+    {slug:'ia-educativa', area:'IA para la educación', simbolo:'✳', tono:'#e9e2ee', titulo:'IA educativa con criterio docente', desc:'Diseña instrucciones, revisa respuestas y planifica actividades con supervisión humana.', ra:'Planifica una actividad con IA verificando, citando y protegiendo datos.', lecciones:4, horas:5, nivel:'Iniciación', ruta:'B'},
+    {slug:'inclusion', area:'Educación inclusiva', simbolo:'◉', tono:'#efdfdf', titulo:'Aulas accesibles, aprendizaje para todos', desc:'Identifica barreras y ofrece formas equivalentes de comprender, participar y demostrar aprendizajes.', ra:'Rediseña una actividad eliminando barreras con principios DUA.', lecciones:4, horas:4, nivel:'Fundamental', ruta:'B'},
+    {slug:'evaluacion', area:'Evaluación', simbolo:'✓', tono:'#d6dcea', titulo:'Evaluación auténtica y retroalimentación', desc:'Construye rúbricas y utiliza la devolución para orientar una revisión concreta del trabajo.', ra:'Elabora una rúbrica analítica y una retroalimentación orientada a la mejora.', lecciones:4, horas:4, nivel:'Intermedio', ruta:'A'}
+  ];
+  var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+
+  var routes = $('#routes');
+  if (routes){
+    routes.innerHTML = CATALOGO.map(function(m){
+      return '<article class="route">' +
+        '<div class="top" style="--tone:'+m.tono+'"><small>'+esc(m.area)+'</small><span class="symbol" aria-hidden="true">'+m.simbolo+'</span><h3>'+esc(m.titulo)+'</h3></div>' +
+        '<div class="body"><p>'+esc(m.desc)+'</p>' +
+        '<p class="ra"><b>Resultado de aprendizaje:</b> '+esc(m.ra)+'</p>' +
+        '<div class="chips"><span>'+m.lecciones+' lecciones</span><span>'+m.horas+' h estimadas</span><span>'+esc(m.nivel)+'</span><span class="r">Ruta '+m.ruta+'</span></div>' +
+        '<div class="meta">Insignia Open Badge · Rúbrica ≥12/16</div>' +
+        /* Ruta relativa al registro existente, con el curso preseleccionado */
+        '<a class="btn" href="/registro/?curso='+encodeURIComponent(m.slug)+'" aria-label="Reservar mi cupo en lista de espera: '+esc(m.titulo)+'">Reservar mi cupo en lista de espera</a>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  /* ---------- 2. Pestañas accesibles (patrón WAI-ARIA, flechas/Inicio/Fin) ---------- */
+  $$('[data-tabs]').forEach(function(box){
+    var tabs = $$('[role="tab"]', box);
+    function select(tab, focus){
+      tabs.forEach(function(t){
+        var on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function(t, i){
+      t.addEventListener('click', function(){ select(t); });
+      t.addEventListener('keydown', function(e){
+        var k = e.key, n = null;
+        if (k === 'ArrowRight' || k === 'ArrowDown') n = tabs[(i+1)%tabs.length];
+        else if (k === 'ArrowLeft' || k === 'ArrowUp') n = tabs[(i-1+tabs.length)%tabs.length];
+        else if (k === 'Home') n = tabs[0];
+        else if (k === 'End') n = tabs[tabs.length-1];
+        if (n){ e.preventDefault(); select(n, true); }
+      });
+    });
+  });
+
+  /* ---------- 3. Metadatos interactivos ↔ resaltado en la insignia ---------- */
+  var card = $('#badgeCard');
+  var mbtns = $$('#metalist button');
+  function highlight(target){
+    if (!card) return;
+    if (target) card.setAttribute('data-active', target); else card.removeAttribute('data-active');
+    $$('.assertion [data-field]', card).forEach(function(r){ r.classList.toggle('is-active', r.getAttribute('data-field') === target); });
+  }
+  mbtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var open = b.getAttribute('aria-expanded') === 'true';
+      mbtns.forEach(function(o){ o.setAttribute('aria-expanded','false'); document.getElementById(o.getAttribute('aria-controls')).hidden = true; });
+      if (!open){
+        b.setAttribute('aria-expanded','true');
+        document.getElementById(b.getAttribute('aria-controls')).hidden = false;
+        highlight(b.dataset.target);
+      } else highlight(null);
+    });
+  });
+
+  /* ---------- 4. Validador (SIMULACIÓN) ----------
+     En producción, reemplazar REGISTROS por una consulta a la API del campus
+     (p. ej. fetch('https://campus.agorapedagogica.com/...')) o a un JSON
+     publicado. Nunca exponer datos personales más allá de nombre y credencial. */
+  var REGISTROS = {
+    'AGORA-2026-7K3Q': {estado:'valida', titular:'Docente de demostración', credencial:'Evaluación auténtica y retroalimentación', tipo:'Microcredencial', horas:4, emision:'2026-12-15',
+      competencias:['Diseña instrumentos de evaluación auténtica alineados con resultados de aprendizaje','Elabora una rúbrica analítica de 4 criterios','Formula retroalimentación orientada a la mejora'],
+      criterios:'100% lecciones · 92% evaluación · 14/16 rúbrica', hash:'sha256:7f3a9c1e…b42d'},
+    'AGORA-2026-R4XM': {estado:'valida', titular:'Docente de demostración', credencial:'Diseño Pedagógico e Innovación en el Aula', tipo:'Insignia integradora de ruta (Ruta A)', horas:15, emision:'2027-01-20',
+      competencias:['Diseño de experiencias de aprendizaje','Aprender haciendo: ABP y desafíos','Evaluación auténtica y retroalimentación'],
+      criterios:'3 de 3 microcredenciales de la ruta completadas', hash:'sha256:c91e04ab…3f7a'}
+  };
+  var vform = $('#vform'), vinput = $('#vcode'), vresult = $('#vresult');
+  function ficha(code, r){
+    return '<div class="status ok"><span class="dot" aria-hidden="true">✓</span>Credencial auténtica · emitida por Ágora Pedagógica</div>' +
+      '<dl class="ficha">' +
+      '<div><dt>Código</dt><dd><code>'+esc(code)+'</code></dd></div>' +
+      '<div><dt>Titular</dt><dd>'+esc(r.titular)+'</dd></div>' +
+      '<div><dt>Credencial</dt><dd>'+esc(r.credencial)+'</dd></div>' +
+      '<div><dt>Tipo</dt><dd>'+esc(r.tipo)+'</dd></div>' +
+      '<div><dt>Competencias</dt><dd><ul>'+r.competencias.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul></dd></div>' +
+      '<div><dt>Criterios superados</dt><dd>'+esc(r.criterios)+'</dd></div>' +
+      '<div><dt>Carga horaria · Emisión</dt><dd>'+r.horas+' h estimadas · '+esc(r.emision)+'</dd></div>' +
+      '<div><dt>Huella del registro</dt><dd><code>'+esc(r.hash)+'</code></dd></div>' +
+      '</dl><p class="vnote">Registro de demostración. Constancia interna de aprovechamiento; no equivale a un título oficial.</p>';
+  }
+  function verify(raw){
+    var code = String(raw||'').trim().toUpperCase().replace(/\s+/g,'');
+    if (!code){ vresult.innerHTML = '<div class="status bad"><span class="dot" aria-hidden="true">!</span>Ingresa un código para verificar.</div>'; vinput.focus(); return; }
+    if (!/^AGORA-\d{4}-[A-HJ-NP-Z2-9]{4}$/.test(code)){
+      vresult.innerHTML = '<div class="status bad"><span class="dot" aria-hidden="true">!</span>Formato no válido</div><p>El código debe tener la forma <code>AGORA-AAAA-XXXX</code>: el año de emisión y cuatro caracteres aleatorios. Revisa que no falten guiones.</p>'; return;
+    }
+    var r = REGISTROS[code];
+    vresult.innerHTML = r ? ficha(code, r) :
+      '<div class="status bad"><span class="dot" aria-hidden="true">✕</span>No encontramos una credencial con ese código</div><p>Verifica el código con el titular. Si persiste la duda, escríbenos desde la <a href="/#contacto" style="text-decoration:underline">sección de contacto</a> indicando el código consultado.</p>';
+  }
+  if (vform){
+    vform.addEventListener('submit', function(e){ e.preventDefault(); verify(vinput.value); });
+    $$('.samples button', vform).forEach(function(b){ b.addEventListener('click', function(){ vinput.value = b.dataset.code; verify(b.dataset.code); }); });
+    /* Permite enlaces directos: /microcredenciales/?codigo=AGORA-2026-7K3Q#validador */
+    var q = new URLSearchParams(location.search).get('codigo');
+    if (q){ vinput.value = q; verify(q); }
+  }
+
+  /* ---------- 5. Tema claro/oscuro con preferencia persistente ---------- */
+  var root = document.documentElement, tg = $('#themeToggle');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function isDark(){ var t = root.getAttribute('data-theme'); return t ? t === 'dark' : !!(mq && mq.matches); }
+  function label(){ if (tg) tg.setAttribute('aria-label', isDark() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'); }
+  if (tg){
+    tg.addEventListener('click', function(){
+      var next = isDark() ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('agora-tema', next); } catch(e){}
+      label();
+    });
+    label();
+  }
+
+  var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
